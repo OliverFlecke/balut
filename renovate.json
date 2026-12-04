@@ -19,6 +19,11 @@
 			"automerge": true
 		},
 		{
+			"description": "request review on all major updates",
+			"matchUpdateTypes": ["major"],
+			"reviewers": ["OliverFlecke"]
+		},
+		{
 			"description": "group mise tool minor/patch bumps",
 			"matchManagers": ["mise"],
 			"matchUpdateTypes": ["minor", "patch"],
@@ -28,8 +33,7 @@
 			"description": "group mise tool major bumps",
 			"matchManagers": ["mise"],
 			"matchUpdateTypes": ["major"],
-			"groupName": "mise tools (major)",
-			"reviewers": ["OliverFlecke"]
+			"groupName": "mise tools (major)"
 		},
 		{
 			"description": "bump hk in mise.toml and hk.pkl together",
@@ -60,8 +64,7 @@
 			"description": "npm: wait 7 days before raising major update PRs",
 			"matchManagers": ["npm"],
 			"matchUpdateTypes": ["major"],
-			"minimumReleaseAge": "7 days",
-			"reviewers": ["OliverFlecke"]
+			"minimumReleaseAge": "7 days"
 		}
 	],
 	"customManagers": [

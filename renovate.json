@@ -65,6 +65,11 @@
 			"matchManagers": ["npm"],
 			"matchUpdateTypes": ["major"],
 			"minimumReleaseAge": "7 days"
+		},
+		{
+			"description": "bump biome in mise.toml and the biome.json schema together",
+			"matchPackageNames": ["@biomejs/biome", "biome", "biomejs/biome"],
+			"groupName": "biome"
 		}
 	],
 	"customManagers": [
@@ -78,6 +83,16 @@
 			],
 			"depNameTemplate": "jdx/hk",
 			"datasourceTemplate": "github-releases"
+		},
+		{
+			"customType": "regex",
+			"description": "keep the biome.json $schema version in sync with biome",
+			"managerFilePatterns": ["/(^|/)biome\\.json$/"],
+			"matchStrings": [
+				"schemas/(?<currentValue>\\d+\\.\\d+\\.\\d+)/schema\\.json"
+			],
+			"depNameTemplate": "@biomejs/biome",
+			"datasourceTemplate": "npm"
 		}
 	]
 }

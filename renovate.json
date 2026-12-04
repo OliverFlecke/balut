@@ -1,13 +1,17 @@
 {
 	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
 	"extends": ["config:recommended"],
+	"minimumReleaseAge": "1 day",
+	"platformAutomerge": true,
+	"platformCommit": "enabled",
+	"postUpdateOptions": ["pnpmDedupe"],
+	"prConcurrentLimit": 5,
+	"prHourlyLimit": 0,
+	"rebaseWhen": "behind-base-branch",
 	"lockFileMaintenance": {
 		"enabled": true,
 		"automerge": true
 	},
-	"prConcurrentLimit": 5,
-	"prHourlyLimit": 0,
-	"minimumReleaseAge": "1 day",
 	"packageRules": [
 		{
 			"description": "automerge everything except major once checks pass",
@@ -15,9 +19,17 @@
 			"automerge": true
 		},
 		{
-			"description": "group mise tool bumps",
+			"description": "group mise tool minor/patch bumps",
 			"matchManagers": ["mise"],
-			"groupName": "mise tools"
+			"matchUpdateTypes": ["minor", "patch"],
+			"groupName": "mise tools (non-major)"
+		},
+		{
+			"description": "group mise tool major bumps",
+			"matchManagers": ["mise"],
+			"matchUpdateTypes": ["major"],
+			"groupName": "mise tools (major)",
+			"reviewers": ["OliverFlecke"]
 		},
 		{
 			"description": "bump hk in mise.toml and hk.pkl together",
@@ -48,7 +60,8 @@
 			"description": "npm: wait 7 days before raising major update PRs",
 			"matchManagers": ["npm"],
 			"matchUpdateTypes": ["major"],
-			"minimumReleaseAge": "7 days"
+			"minimumReleaseAge": "7 days",
+			"reviewers": ["OliverFlecke"]
 		}
 	],
 	"customManagers": [
@@ -63,9 +76,5 @@
 			"depNameTemplate": "jdx/hk",
 			"datasourceTemplate": "github-releases"
 		}
-	],
-	"platformAutomerge": true,
-	"platformCommit": "enabled",
-	"rebaseWhen": "behind-base-branch",
-	"postUpdateOptions": ["pnpmDedupe"]
+	]
 }

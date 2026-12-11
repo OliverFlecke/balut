@@ -2,6 +2,6 @@
 biome = "2.6.9"
 hk = "2.16.0"
 node = "26"
-pnpm = "12.28"
-wrangler = { version = "4.172", allow_builds = ["esbuild", "sharp", "workerd"] }
+pnpm = "12.29"
+wrangler = { version = "4.173", allow_builds = ["esbuild", "sharp", "workerd"] }
 yamllint = "latest"

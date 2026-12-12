@@ -23,8 +23,7 @@
 		"next": "^16.3.3",
 		"react": "^19.2.8",
 		"react-dom": "^19.2.8",
-		"react-icons": "^5.0.0",
-		"react-tabs": "^6.0.0"
+		"react-icons": "^5.0.0"
 	},
 	"devDependencies": {
 		"@cloudflare/workers-types": "^5.20261209.1",

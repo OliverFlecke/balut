@@ -7,8 +7,16 @@ A small front-end version of the [Balut](<https://en.wikipedia.org/wiki/Balut_(g
 ## Development
 
 Install dependencies with `pnpm install`.
-Run the application locally on [localhost:3000](http://localhost:3000) with `pnpm dev`.
+Run single player locally on [localhost:3000](http://localhost:3000) with `pnpm dev`.
+
+Multiplayer runs in a Cloudflare Worker with a Durable Object per game, so test it with the built app on one origin:
+
+```sh
+pnpm build && wrangler dev
+```
+
+This serves the app and the game API on [localhost:8787](http://localhost:8787). Run the game rule tests with `pnpm test`.
 
 ## Deployment
 
-Deployment can be done from the CLI with `pnpm deploy`. This will build the application into static assets and deploy them to Cloudflare Workers.
+Deployment can be done from the CLI with `pnpm deploy`. This will build the application into static assets and deploy them, together with the multiplayer Worker, to Cloudflare Workers.

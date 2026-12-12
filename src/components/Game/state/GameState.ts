@@ -1,7 +1,13 @@
 import React from "react";
-import { Category } from "../../../Category";
-import { enumStrings } from "../../../utils/enums";
-import { resetLocked } from "./gameUtils";
+import {
+	type BalutValues,
+	initBalutValues,
+	type Roll,
+	type RollLock,
+	resetLocked,
+} from "../../../shared/game";
+
+export * from "../../../shared/game";
 
 export interface GameState {
 	roll?: Roll;
@@ -54,28 +60,3 @@ export function initialGameState(): GameState {
 		values: initBalutValues(),
 	};
 }
-
-export function initBalutValues(): BalutValues {
-	return enumStrings(Category).reduce<Record<string, RowState>>((acc, key) => {
-		acc[key] = [null, null, null, null];
-
-		return acc;
-	}, {});
-}
-
-export type Roll = [number, number, number, number, number];
-export type RollLock = [boolean, boolean, boolean, boolean, boolean];
-
-export type BalutValues = { [key: string]: RowState };
-// Type to represent a entry on the Balut board.
-// 'null' = cell unused
-// 'X' = cell scratched
-// else the value entered
-export type Value = number | "X" | null;
-export type RowState = [Value, Value, Value, Value];
-
-export type WriteValue = (
-	category: Category,
-	index: number,
-	value: Value,
-) => void;

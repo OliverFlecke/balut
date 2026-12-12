@@ -1,5 +1,5 @@
+import { resetLocked } from "../../../../shared/game";
 import type { GameAction, GameState } from "../GameState";
-import { resetLocked } from "../gameUtils";
 
 export class ResetRollAction implements GameAction {
 	reduce(state: GameState): GameState {

@@ -1,6 +1,5 @@
-import { Category } from "../../Category";
-import type { Roll, RowState, Value } from "../Game/state/GameState";
-import { sumNumbers } from "../Game/state/gameUtils";
+import { Category } from "../Category";
+import { type Roll, type RowState, sumNumbers, type Value } from "./game";
 
 export function categoryPoints(category: Category, values: RowState): number {
 	switch (category) {

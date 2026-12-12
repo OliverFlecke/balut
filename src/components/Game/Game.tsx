@@ -7,6 +7,7 @@ import { Dice } from "./Dice";
 
 const DICE_KEYS = ["dice-0", "dice-1", "dice-2", "dice-3", "dice-4"];
 
+import { doRoll } from "../../shared/game";
 import { ClearBoard } from "./state/actions/ClearBoard";
 import { ResetRollAction } from "./state/actions/ResetRollAction";
 import { RollAction } from "./state/actions/RollAction";
@@ -18,7 +19,6 @@ import {
 	initialGameState,
 	type Value,
 } from "./state/GameState";
-import { doRoll } from "./state/gameUtils";
 
 interface GameProps {
 	onTurnFinished?: (values: BalutValues) => void;

@@ -1,7 +1,5 @@
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
-import { Tab, TabList, TabPanel, Tabs } from "react-tabs";
-import "react-tabs/style/react-tabs.css";
+import { useCallback, useEffect } from "react";
 import {
 	type ClientError,
 	type Session,
@@ -9,9 +7,10 @@ import {
 } from "../../multiplayer/client";
 import type { WriteValue } from "../../shared/game";
 import { Button, H3 } from "../../styles/elements";
-import type { Room } from "../../worker/room";
+import type { Player, Room } from "../../worker/room";
 import { Board } from "../Board/Board";
 import { Dice } from "../Game/Dice";
+import { useRollSpin } from "./useRollSpin";
 
 const ERROR_TEXT: Record<ClientError, string> = {
 	unreachable:
@@ -44,15 +43,20 @@ export const RoomView = ({ code, session }: RoomViewProps) => {
 		session.name,
 		session.playerId,
 	);
-	const [tab, setTab] = useState(0);
+	const { spinning, shown, startSpin } = useRollSpin(room, !!error);
 	const current = room?.players[room.turn.playerIndex];
 	const myTurn =
 		!!room && room.status === "playing" && current?.id === playerId;
 
-	// Scoring happens on the Me tab, so jump there when a turn starts.
+	// On a turn change, bring the active player's board into view (matters on small screens).
+	const focusId = room?.status === "playing" ? current?.id : undefined;
 	useEffect(() => {
-		if (myTurn) setTab(0);
-	}, [myTurn]);
+		if (focusId) {
+			document
+				.getElementById(`board-${focusId}`)
+				?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+		}
+	}, [focusId]);
 
 	const writeMine: WriteValue = useCallback(
 		(category, index) => send({ type: "score", category, index }),
@@ -78,7 +82,9 @@ export const RoomView = ({ code, session }: RoomViewProps) => {
 
 	const isHost = room.hostId === playerId;
 	const me = room.players.find((p) => p.id === playerId);
-	const canRoll = myTurn && room.turn.rollNumber < 3;
+	const canRoll = myTurn && room.turn.rollNumber < 3 && !spinning;
+	// Suggestions wait for the spin to finish, then show for the active player's board.
+	const settled = spinning ? undefined : room.turn.roll;
 
 	if (room.status === "lobby") {
 		const link = `${window.location.origin}/game?code=${code}`;
@@ -112,13 +118,21 @@ export const RoomView = ({ code, session }: RoomViewProps) => {
 				? "Your turn"
 				: `${current?.name}'s turn`;
 
+	// Your board and the active player's. Everyone's boards once the game is over.
+	const boards =
+		room.status === "finished"
+			? room.players
+			: [me, current].filter(
+					(p, i, all): p is Player => !!p && all.indexOf(p) === i,
+				);
+
 	return (
-		<div className="flex flex-col items-center">
+		<div className="flex flex-col items-center w-full">
 			<h3>{heading}</h3>
 			{room.status === "playing" && (
 				<>
 					<div className="flex justify-center flex-wrap">
-						{room.turn.roll?.map((x, i) => (
+						{shown?.map((x, i) => (
 							<Dice
 								key={DICE_KEYS[i]}
 								dice={x}
@@ -134,7 +148,10 @@ export const RoomView = ({ code, session }: RoomViewProps) => {
 						<Button
 							variant={canRoll ? "primary" : "disabled"}
 							disabled={!canRoll}
-							onClick={() => send({ type: "roll" })}
+							onClick={() => {
+								startSpin(room.turn.rollNumber + 1);
+								send({ type: "roll" });
+							}}
 						>
 							Roll
 						</Button>
@@ -148,31 +165,27 @@ export const RoomView = ({ code, session }: RoomViewProps) => {
 			)}
 			{error && <p>{ERROR_TEXT[error]}</p>}
 
-			<Tabs selectedIndex={tab} onSelect={setTab}>
-				<TabList>
-					<Tab>Me</Tab>
-					{room.players
-						.filter((p) => p.id !== playerId)
-						.map((p) => (
-							<Tab key={p.id}>{p.name}</Tab>
-						))}
-				</TabList>
-
-				<TabPanel>
-					<Board
-						values={me?.values ?? {}}
-						roll={myTurn ? room.turn.roll : undefined}
-						writeValue={myTurn ? writeMine : undefined}
-					/>
-				</TabPanel>
-				{room.players
-					.filter((p) => p.id !== playerId)
-					.map((p) => (
-						<TabPanel key={p.id}>
-							<Board values={p.values} />
-						</TabPanel>
-					))}
-			</Tabs>
+			<div
+				className={`grid w-full gap-4 justify-items-center ${boards.length > 1 ? "lg:grid-cols-2" : ""}`}
+			>
+				{boards.map((p) => (
+					<section
+						key={p.id}
+						id={`board-${p.id}`}
+						className={`flex flex-col items-center w-full rounded ${p.id === focusId ? "ring-2 ring-blue-500" : ""}`}
+					>
+						<h4>
+							{p.name}
+							{p.id === playerId && " (you)"}
+						</h4>
+						<Board
+							values={p.values}
+							roll={p.id === current?.id ? settled : undefined}
+							writeValue={p.id === playerId && myTurn ? writeMine : undefined}
+						/>
+					</section>
+				))}
+			</div>
 		</div>
 	);
 };

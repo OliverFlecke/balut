@@ -74,7 +74,8 @@ export class GameRoom extends DurableObject<Env> {
 
 	webSocketClose(ws: WebSocket, code: number, reason: string) {
 		// Required by the hibernation API. Reply so the close handshake finishes.
-		ws.close(code, reason);
+		// 1005 and 1006 mean the client sent no close frame, and they can't be sent back.
+		if (code !== 1005 && code !== 1006) ws.close(code, reason);
 	}
 
 	private async load(): Promise<Room | undefined> {

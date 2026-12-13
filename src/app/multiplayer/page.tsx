@@ -45,16 +45,18 @@ export default function MultiplayerPage() {
 			<Link href="/" className="self-start mb-4 text-gray-500 no-underline">
 				{"< Back"}
 			</Link>
-			<Input
-				value={name}
-				onChange={(e) => setName(e.target.value)}
-				placeholder="Your name"
-				maxLength={20}
-			/>
+			<div className="mb-8">
+				<Input
+					value={name}
+					onChange={(e) => setName(e.target.value)}
+					placeholder="Your name"
+					maxLength={20}
+					className="w-full bg-white text-lg shadow-md"
+				/>
+			</div>
 			<Form onSubmit={create}>
-				<H3>Create new game</H3>
 				<Button type="submit" disabled={busy}>
-					Create
+					Create new game
 				</Button>
 			</Form>
 			<div className="w-full h-px my-6 bg-gray-500" />

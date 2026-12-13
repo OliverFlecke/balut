@@ -76,4 +76,9 @@ export const Input = (
 		React.InputHTMLAttributes<HTMLInputElement>,
 		HTMLInputElement
 	>,
-) => <input {...props} className="border rounded p-2 my-2" />;
+) => (
+	<input
+		{...props}
+		className={`border rounded p-2 my-2 ${props.className ?? ""}`}
+	/>
+);

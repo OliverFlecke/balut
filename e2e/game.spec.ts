@@ -51,7 +51,9 @@ async function createAndJoin(open: Open, hostOpts?: OpenOptions) {
 	const anna = await open(hostOpts);
 	await anna.goto("/multiplayer");
 	await anna.getByPlaceholder("Your name").fill("Anna");
-	await anna.getByRole("button", { name: "Create", exact: true }).click();
+	await anna
+		.getByRole("button", { name: "Create new game", exact: true })
+		.click();
 	await anna.waitForURL(/\/game\?code=/);
 	const code = new URL(anna.url()).searchParams.get("code") ?? "";
 	await expect(

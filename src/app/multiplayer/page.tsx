@@ -41,7 +41,7 @@ export default function MultiplayerPage() {
 	};
 
 	return (
-		<div className="flex flex-col w-full max-w-md md:max-w-2xl mx-auto">
+		<div className="flex flex-col w-full max-w-md mx-auto">
 			<Link href="/" className="self-start mb-4 text-gray-500 no-underline">
 				{"< Back"}
 			</Link>
@@ -51,29 +51,23 @@ export default function MultiplayerPage() {
 				placeholder="Your name"
 				maxLength={20}
 			/>
-			<div className="flex flex-col md:flex-row">
-				<div className="flex-1">
-					<Form onSubmit={create}>
-						<H3>Create new game</H3>
-						<Button type="submit" disabled={busy}>
-							Create
-						</Button>
-					</Form>
-				</div>
-				<div className="w-full h-px my-6 bg-gray-500 md:w-px md:h-auto md:self-stretch md:mx-8 md:my-0" />
-				<div className="flex-1">
-					<Form onSubmit={join}>
-						<H3>Join a game</H3>
-						<Input
-							value={code}
-							onChange={(e) => setCode(e.target.value)}
-							placeholder="Enter code"
-							maxLength={4}
-						/>
-						<Button type="submit">Join</Button>
-					</Form>
-				</div>
-			</div>
+			<Form onSubmit={create}>
+				<H3>Create new game</H3>
+				<Button type="submit" disabled={busy}>
+					Create
+				</Button>
+			</Form>
+			<div className="w-full h-px my-6 bg-gray-500" />
+			<Form onSubmit={join}>
+				<H3>Join a game</H3>
+				<Input
+					value={code}
+					onChange={(e) => setCode(e.target.value)}
+					placeholder="Enter code"
+					maxLength={4}
+				/>
+				<Button type="submit">Join</Button>
+			</Form>
 			{error && <p className="text-center">{error}</p>}
 		</div>
 	);

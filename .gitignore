@@ -37,3 +37,6 @@ certificates
 !.dev.vars.example
 !.env.example
 tsconfig.tsbuildinfo
+
+# local planning notes
+.task/

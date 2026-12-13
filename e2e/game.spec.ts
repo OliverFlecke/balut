@@ -21,14 +21,10 @@ const test = base.extend<{ open: Open }>({
 				viewport: { width: opts.width ?? 1280, height: opts.height ?? 900 },
 			});
 			contexts.push(context);
-			// Analytics never finishes from the test sandbox, which blocks the load event.
-			await context.route(/plausible\.oliverflecke\.me/, (r) => r.abort());
 			const page = await context.newPage();
 			page.on("pageerror", (e) => errors.push(e.message));
 			page.on("console", (m) => {
-				if (m.type() === "error" && !m.location().url.includes("plausible")) {
-					errors.push(m.text());
-				}
+				if (m.type() === "error") errors.push(m.text());
 			});
 			return page;
 		});

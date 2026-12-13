@@ -1,17 +1,9 @@
 import Link from "next/link";
 import { Li, Ul } from "../styles/elements";
 
-interface NavigationProps {
-	shouldShowMultiplayer: boolean;
-	showMultiplayer: () => void;
-}
-
 const linkClasses = "text-lg mx-2 pointer no-underline text-blue-400";
 
-export const Navigation = ({
-	shouldShowMultiplayer,
-	showMultiplayer,
-}: NavigationProps) => (
+export const Navigation = () => (
 	<nav>
 		<Ul className="flex flex-row">
 			<Li>
@@ -24,17 +16,11 @@ export const Navigation = ({
 					Rules
 				</Link>
 			</Li>
-			{shouldShowMultiplayer && (
-				<Li>
-					<button
-						type="button"
-						onClick={showMultiplayer}
-						className={linkClasses}
-					>
-						Multiplayer
-					</button>
-				</Li>
-			)}
+			<Li>
+				<Link href="/multiplayer" className={linkClasses}>
+					Multiplayer
+				</Link>
+			</Li>
 		</Ul>
 	</nav>
 );

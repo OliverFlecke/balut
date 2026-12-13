@@ -1,5 +1,6 @@
 import { useCallback } from "react";
 import {
+	FaDice,
 	FaDiceFive,
 	FaDiceFour,
 	FaDiceOne,
@@ -10,7 +11,7 @@ import {
 import type { IconBaseProps } from "react-icons/lib";
 
 interface DiceProps {
-	dice: number;
+	dice?: number; // undefined before the first roll: a grey placeholder keeps the row's height
 	locked: boolean;
 	index: number;
 	toggleLock: (index: number) => void;
@@ -18,6 +19,7 @@ interface DiceProps {
 
 export const Dice = ({ dice, locked, index, toggleLock }: DiceProps) => {
 	const onClick = useCallback(() => toggleLock(index), [toggleLock, index]);
+	if (dice === undefined) return <FaDice {...diceStyles} color="gray" />;
 	const color = locked ? "red" : "white";
 
 	switch (dice) {

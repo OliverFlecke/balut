@@ -1,0 +1,63 @@
+import { useCallback, useEffect, useLayoutEffect, useState } from "react";
+import { doRoll, type Roll } from "../../shared/game";
+import type { Room } from "../../worker/room";
+
+// Same timing as the single-player roll.
+const SPIN_MS = 1000;
+const FRAME_MS = 50;
+
+const motionAllowed = () =>
+	!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Spins the dice for SPIN_MS on every roll, then shows the server's result.
+// `from` is the roll count before the roll. The spin ends once the timer has run
+// and the count has moved (the result arrived, or the turn passed), or on error.
+export function useRollSpin(room: Room | null, hasError: boolean) {
+	const n = room?.turn.rollNumber ?? 0;
+	const locked = room?.turn.locked;
+	const [spin, setSpin] = useState<{ from: number; timeUp: boolean }>();
+	const [faces, setFaces] = useState<Roll>();
+	const spinning = !!spin && !(spin.timeUp && (n !== spin.from || hasError));
+
+	// `rollNo` is the count the roll will reach. Called on click, before the
+	// server answers, so the spin starts at once.
+	const startSpin = useCallback((rollNo: number) => {
+		if (motionAllowed()) {
+			setSpin((s) =>
+				s?.from === rollNo - 1 ? s : { from: rollNo - 1, timeUp: false },
+			);
+		}
+	}, []);
+
+	// Other players' rolls arrive only as state, so start the spin when the count moves.
+	// Layout effect so the result is never painted before the spin starts.
+	useLayoutEffect(() => {
+		if (n > 0) startSpin(n);
+	}, [n, startSpin]);
+
+	useEffect(() => {
+		if (!spin || spin.timeUp) return;
+		const t = setTimeout(
+			() => setSpin((s) => s && { ...s, timeUp: true }),
+			SPIN_MS,
+		);
+		return () => clearTimeout(t);
+	}, [spin]);
+
+	// Clear a finished spin, so a later turn with the same count can't reopen it.
+	useEffect(() => {
+		if (spin?.timeUp && (n !== spin.from || hasError)) setSpin(undefined);
+	}, [spin, n, hasError]);
+
+	useEffect(() => {
+		if (!spinning || !locked) return;
+		const id = setInterval(() => setFaces((f) => doRoll(locked, f)), FRAME_MS);
+		return () => clearInterval(id);
+	}, [spinning, locked]);
+
+	return {
+		spinning,
+		shown: spinning ? faces : room?.turn.roll,
+		startSpin,
+	};
+}

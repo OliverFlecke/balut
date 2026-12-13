@@ -16,22 +16,25 @@
 		"lint": "biome lint",
 		"fmt": "biome format --write",
 		"deploy": "pnpm run build && wrangler deploy",
-		"preview": "pnpm run build && wrangler dev"
+		"preview": "pnpm run build && wrangler dev",
+		"test": "vitest run",
+		"test:e2e": "playwright test"
 	},
 	"dependencies": {
-		"@microsoft/signalr": "^11.0.0",
 		"next": "^16.3.3",
 		"react": "^19.2.8",
 		"react-dom": "^19.2.8",
-		"react-icons": "^5.0.0",
-		"react-tabs": "^6.0.0"
+		"react-icons": "^5.0.0"
 	},
 	"devDependencies": {
+		"@cloudflare/workers-types": "^5.20261209.1",
+		"@playwright/test": "^1.66.0",
 		"@tailwindcss/postcss": "^4.3.3",
 		"@types/node": "26.6.12",
 		"@types/react": "^19.2.18",
 		"@types/react-dom": "^19.2.5",
 		"tailwindcss": "^4.3.3",
-		"typescript": "^7.0.2"
+		"typescript": "^7.0.2",
+		"vitest": "^5.1.2"
 	}
 }

@@ -1,13 +1,17 @@
 import { Category } from "../../Category";
+import {
+	type BalutValues,
+	type Roll,
+	sumNumbers,
+	type WriteValue,
+} from "../../shared/game";
+import { categoryPoints, extraPointScore, sumValues } from "../../shared/rules";
 import { Table } from "../../styles/table";
 import { enumValues } from "../../utils/enums";
-import type { BalutValues, Roll, WriteValue } from "../Game/state/GameState";
-import { sumNumbers } from "../Game/state/gameUtils";
 import { FinalScore } from "./FinalScore";
 import { FooterRow } from "./FooterRow";
 import { HeaderRow } from "./HeaderRow";
 import { Row } from "./Row";
-import { categoryPoints, extraPointScore, sumValues } from "./rules";
 
 const categories = enumValues(Category);
 

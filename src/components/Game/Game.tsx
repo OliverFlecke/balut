@@ -7,6 +7,7 @@ import { Dice } from "./Dice";
 
 const DICE_KEYS = ["dice-0", "dice-1", "dice-2", "dice-3", "dice-4"];
 
+import { doRoll } from "../../shared/game";
 import { ClearBoard } from "./state/actions/ClearBoard";
 import { ResetRollAction } from "./state/actions/ResetRollAction";
 import { RollAction } from "./state/actions/RollAction";
@@ -18,7 +19,6 @@ import {
 	initialGameState,
 	type Value,
 } from "./state/GameState";
-import { doRoll } from "./state/gameUtils";
 
 interface GameProps {
 	onTurnFinished?: (values: BalutValues) => void;
@@ -71,10 +71,10 @@ export const Game = ({ onTurnFinished }: GameProps) => {
 					: `Roll #${state.rollNumber} of 3`}
 			</h3>
 			<div className="flex justify-center flex-wrap">
-				{roll?.map((x, i) => (
+				{DICE_KEYS.map((key, i) => (
 					<Dice
-						key={DICE_KEYS[i]}
-						dice={x}
+						key={key}
+						dice={roll?.[i]}
 						index={i}
 						toggleLock={toggleLock}
 						locked={state.locked[i]}

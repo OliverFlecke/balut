@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { createGame, saveSession } from "../../multiplayer/client";
-import { Button, Form, H3, Input, Line } from "../../styles/elements";
+import { Button, Form, H3, Input } from "../../styles/elements";
 
 export default function MultiplayerPage() {
 	const router = useRouter();
@@ -41,34 +41,40 @@ export default function MultiplayerPage() {
 	};
 
 	return (
-		<div className="flex flex-col justify-center max-w-md">
+		<div className="flex flex-col w-full max-w-md md:max-w-2xl mx-auto">
+			<Link href="/" className="self-start mb-4 text-gray-500 no-underline">
+				{"< Back"}
+			</Link>
 			<Input
 				value={name}
 				onChange={(e) => setName(e.target.value)}
 				placeholder="Your name"
 				maxLength={20}
 			/>
-			<Form onSubmit={create}>
-				<H3>Create new game</H3>
-				<Button type="submit" disabled={busy}>
-					Create
-				</Button>
-			</Form>
-			<Line />
-			<Form onSubmit={join}>
-				<H3>Join a game</H3>
-				<Input
-					value={code}
-					onChange={(e) => setCode(e.target.value)}
-					placeholder="Enter code"
-					maxLength={4}
-				/>
-				<Button type="submit">Join</Button>
-			</Form>
-			{error && <p>{error}</p>}
-			<p>
-				<Link href="/">Back to single player</Link>
-			</p>
+			<div className="flex flex-col md:flex-row">
+				<div className="flex-1">
+					<Form onSubmit={create}>
+						<H3>Create new game</H3>
+						<Button type="submit" disabled={busy}>
+							Create
+						</Button>
+					</Form>
+				</div>
+				<div className="w-full h-px my-6 bg-gray-500 md:w-px md:h-auto md:self-stretch md:mx-8 md:my-0" />
+				<div className="flex-1">
+					<Form onSubmit={join}>
+						<H3>Join a game</H3>
+						<Input
+							value={code}
+							onChange={(e) => setCode(e.target.value)}
+							placeholder="Enter code"
+							maxLength={4}
+						/>
+						<Button type="submit">Join</Button>
+					</Form>
+				</div>
+			</div>
+			{error && <p className="text-center">{error}</p>}
 		</div>
 	);
 }

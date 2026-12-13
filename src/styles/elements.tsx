@@ -77,5 +77,3 @@ export const Input = (
 		HTMLInputElement
 	>,
 ) => <input {...props} className="border rounded p-2 my-2" />;
-
-export const Line = () => <hr className="w-full" />;

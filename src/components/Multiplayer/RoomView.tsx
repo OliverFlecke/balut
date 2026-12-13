@@ -132,10 +132,10 @@ export const RoomView = ({ code, session }: RoomViewProps) => {
 			{room.status === "playing" && (
 				<>
 					<div className="flex justify-center flex-wrap">
-						{shown?.map((x, i) => (
+						{DICE_KEYS.map((key, i) => (
 							<Dice
-								key={DICE_KEYS[i]}
-								dice={x}
+								key={key}
+								dice={shown?.[i]}
 								index={i}
 								locked={room.turn.locked[i]}
 								toggleLock={(index) =>

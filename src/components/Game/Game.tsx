@@ -71,10 +71,10 @@ export const Game = ({ onTurnFinished }: GameProps) => {
 					: `Roll #${state.rollNumber} of 3`}
 			</h3>
 			<div className="flex justify-center flex-wrap">
-				{roll?.map((x, i) => (
+				{DICE_KEYS.map((key, i) => (
 					<Dice
-						key={DICE_KEYS[i]}
-						dice={x}
+						key={key}
+						dice={roll?.[i]}
 						index={i}
 						toggleLock={toggleLock}
 						locked={state.locked[i]}

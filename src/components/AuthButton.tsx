@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./AuthButton.module.css";
 
 interface User {
@@ -20,9 +20,11 @@ function initials(name: string): string {
 	);
 }
 
-// Shows nothing until we know the session state, then a login link or an avatar.
+// Shows nothing until we know the session state, then a login link or an avatar that opens a menu.
 export const AuthButton = () => {
 	const [user, setUser] = useState<User | null | undefined>(undefined);
+	const [open, setOpen] = useState(false);
+	const menuRef = useRef<HTMLDivElement>(null);
 
 	useEffect(() => {
 		fetch("/api/me")
@@ -30,6 +32,23 @@ export const AuthButton = () => {
 			.then(setUser)
 			.catch(() => setUser(null));
 	}, []);
+
+	// Close on Escape or a click outside the menu.
+	useEffect(() => {
+		if (!open) return;
+		const onPointer = (e: PointerEvent) => {
+			if (!menuRef.current?.contains(e.target as Node)) setOpen(false);
+		};
+		const onKey = (e: KeyboardEvent) => {
+			if (e.key === "Escape") setOpen(false);
+		};
+		document.addEventListener("pointerdown", onPointer);
+		document.addEventListener("keydown", onKey);
+		return () => {
+			document.removeEventListener("pointerdown", onPointer);
+			document.removeEventListener("keydown", onKey);
+		};
+	}, [open]);
 
 	if (user === undefined) return null;
 
@@ -42,25 +61,35 @@ export const AuthButton = () => {
 	}
 
 	return (
-		<div className={styles.signedIn}>
-			{user.picture ? (
-				// biome-ignore lint/performance/noImgElement: remote avatar from the IdP, not an optimizable local asset
-				<img
-					src={user.picture}
-					alt={user.name}
-					referrerPolicy="no-referrer"
-					className={styles.avatar}
-				/>
-			) : (
-				<span title={user.name} className={styles.initials}>
-					{initials(user.name)}
-				</span>
+		<div ref={menuRef} className={styles.menu}>
+			<button
+				type="button"
+				className={styles.avatarButton}
+				aria-label={`Account menu for ${user.name}`}
+				aria-expanded={open}
+				onClick={() => setOpen((o) => !o)}
+			>
+				{user.picture ? (
+					// biome-ignore lint/performance/noImgElement: remote avatar from the IdP, not an optimizable local asset
+					<img
+						src={user.picture}
+						alt=""
+						referrerPolicy="no-referrer"
+						className={styles.avatar}
+					/>
+				) : (
+					<span className={styles.initials}>{initials(user.name)}</span>
+				)}
+			</button>
+			{open && (
+				<div className={styles.dropdown}>
+					<form action="/auth/logout" method="post">
+						<button type="submit" className={styles.menuItem}>
+							Log out
+						</button>
+					</form>
+				</div>
 			)}
-			<form action="/auth/logout" method="post">
-				<button type="submit" className={`${styles.link} ${styles.logout}`}>
-					Log out
-				</button>
-			</form>
 		</div>
 	);
 };

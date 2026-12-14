@@ -1,4 +1,5 @@
 import handler from "vinext/server/app-router-entry";
+import { isFinishedBoard, totalScore } from "../shared/rules";
 import { callback, login, logout, me } from "./auth";
 
 export { GameRoom } from "./GameRoom";
@@ -54,6 +55,46 @@ export default {
 		// No CORS here: the session is user-specific and must stay same-origin.
 		if (url.pathname === "/api/me")
 			return Response.json(await me(request, env));
+		if (url.pathname === "/api/stats/me") {
+			const session = await me(request, env);
+			if (!session)
+				return Response.json({ error: "unauthorized" }, { status: 401 });
+			const rows = await env.DB.prepare(
+				"SELECT r.game_type, COUNT(*) AS played, SUM(r.game_type = 'multiplayer' AND r.score = (SELECT MAX(g.score) FROM game_results g WHERE g.game_id = r.game_id)) AS wins, ROUND(AVG(r.score), 1) AS average, MAX(r.score) AS best FROM game_results r WHERE r.user_id = ? GROUP BY r.game_type",
+			)
+				.bind(session.sub)
+				.all<{ game_type: string }>();
+			const byType = Object.fromEntries(
+				rows.results.map((r) => [r.game_type, r]),
+			);
+			return Response.json({
+				multiplayer: byType.multiplayer ?? null,
+				single: byType.single ?? null,
+			});
+		}
+		if (url.pathname === "/api/stats/single" && request.method === "POST") {
+			const session = await me(request, env);
+			if (!session)
+				return Response.json({ error: "unauthorized" }, { status: 401 });
+			const body = (await request.json().catch(() => null)) as {
+				values?: unknown;
+			} | null;
+			const values = body?.values;
+			if (!isFinishedBoard(values))
+				return Response.json({ error: "bad_board" }, { status: 400 });
+			// Score is recomputed here, not trusted from the client.
+			await env.DB.prepare(
+				"INSERT INTO game_results (game_id, user_id, game_type, score, board) VALUES (?, ?, 'single', ?, ?)",
+			)
+				.bind(
+					crypto.randomUUID(),
+					session.sub,
+					totalScore(values),
+					JSON.stringify(values),
+				)
+				.run();
+			return Response.json({ ok: true }, { status: 201 });
+		}
 
 		if (url.pathname.startsWith("/api/"))
 			return json({ error: "not_found" }, 404);

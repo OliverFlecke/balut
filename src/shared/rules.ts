@@ -1,5 +1,12 @@
 import { Category } from "../Category";
-import { type Roll, type RowState, sumNumbers, type Value } from "./game";
+import { enumStrings } from "../utils/enums";
+import {
+	type BalutValues,
+	type Roll,
+	type RowState,
+	sumNumbers,
+	type Value,
+} from "./game";
 
 export function categoryPoints(category: Category, values: RowState): number {
 	switch (category) {
@@ -18,6 +25,37 @@ export function categoryPoints(category: Category, values: RowState): number {
 		case Category.Fours:
 			return sumValues(values) >= 52 ? 2 : 0;
 	}
+}
+
+// Same total the board shows: category points plus the bonus for the sum of all rows.
+export function totalScore(values: BalutValues): number {
+	const keys = Object.keys(values) as (keyof typeof Category)[];
+	const total = keys.reduce((acc, k) => acc + sumValues(values[k]), 0);
+	return (
+		extraPointScore(total) +
+		keys.reduce((acc, k) => acc + categoryPoints(Category[k], values[k]), 0)
+	);
+}
+
+// Validates an untrusted board: every category present, 4 cells, all filled.
+// Numeric cells go up to 50, the largest score a category can give (Balut).
+export function isFinishedBoard(v: unknown): v is BalutValues {
+	if (typeof v !== "object" || v === null) return false;
+	const rows = v as Record<string, unknown>;
+	const names = enumStrings(Category);
+	return (
+		Object.keys(rows).length === names.length &&
+		names.every((name) => {
+			const row = rows[name];
+			return (
+				Array.isArray(row) &&
+				row.length === 4 &&
+				row.every(
+					(c) => c === "X" || (Number.isInteger(c) && c >= 0 && c <= 50),
+				)
+			);
+		})
+	);
 }
 
 export function sumValues(values: RowState): number {

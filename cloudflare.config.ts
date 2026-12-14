@@ -18,6 +18,8 @@ export default defineConfig({
 		},
 		env: {
 			ASSETS: bindings.assets(),
+			// Game results for signed-in players. Schema in migrations/.
+			DB: bindings.d1({ name: "balut-stats" }),
 			// Public Auth0 client ID, not a secret.
 			OIDC_CLIENT_ID: bindings.text("OobMYnTemXesL7emahsdqYoZ4ZLgk5vD"),
 			// Value set with `cf workers secrets update`, declared here so local dev gets it from .dev.vars.

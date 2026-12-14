@@ -2,6 +2,7 @@
 
 import { AuthButton } from "../components/AuthButton";
 import { Navigation } from "../components/Navigation";
+import styles from "./ClientLayout.module.css";
 
 export default function ClientLayout({
 	children,
@@ -9,10 +10,10 @@ export default function ClientLayout({
 	children: React.ReactNode;
 }) {
 	return (
-		<main className="p-3 font-display w-full min-h-screen h-full bg-gray-200 dark:bg-gray-900 text-gray-900 dark:text-gray-200">
-			<header className="flex flex-row justify-between">
-				<h1 className="m-0 text-5xl no-underline">Balut</h1>
-				<div className="flex flex-row items-center">
+		<main className={styles.main}>
+			<header className={styles.header}>
+				<h1 className={styles.title}>Balut</h1>
+				<div className={styles.nav}>
 					<Navigation />
 					<AuthButton />
 				</div>

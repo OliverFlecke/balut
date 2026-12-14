@@ -1,0 +1,7 @@
+.link {
+	font-size: var(--text-lg);
+	line-height: var(--leading-lg);
+	margin-inline: calc(var(--spacing) * 2);
+	text-decoration-line: none;
+	color: var(--color-blue-400);
+}

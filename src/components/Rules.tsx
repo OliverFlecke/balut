@@ -1,5 +1,6 @@
 import { Category, categoryToString } from "../Category";
 import { H3, H4, Li, Ul } from "../styles/elements";
+import styles from "./Rules.module.css";
 
 const points = [
 	[Category.Fours, "52 or more", 2],
@@ -25,8 +26,8 @@ const extraPoints = [
 
 export const Rules = () => {
 	return (
-		<div className="w-full flex justify-center flex-wrap">
-			<div className="w-full max-w-sm">
+		<div className={`${styles.wrapper} wrap-center`}>
+			<div className={styles.column}>
 				<H3>How to calculate points</H3>
 				<Ul>
 					{points.map(([category, description, points]) => (

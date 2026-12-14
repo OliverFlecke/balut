@@ -1,0 +1,21 @@
+.cell {
+	padding-block: var(--spacing);
+	height: calc(var(--spacing) * 8);
+	-webkit-user-select: none;
+	user-select: none;
+	background-color: var(--color-gray-300);
+}
+
+.suggestion {
+	color: var(--color-blue-600);
+}
+
+@media (prefers-color-scheme: dark) {
+	.cell {
+		background-color: var(--color-gray-700);
+	}
+
+	.suggestion {
+		color: var(--color-blue-400);
+	}
+}

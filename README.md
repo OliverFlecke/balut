@@ -12,7 +12,7 @@ Run single player locally on [localhost:3000](http://localhost:3000) with `pnpm 
 Multiplayer runs in a Cloudflare Worker with a Durable Object per game, so test it with the built app on one origin:
 
 ```sh
-pnpm build && wrangler dev
+pnpm exec cf dev --port 8787
 ```
 
 This serves the app and the game API on [localhost:8787](http://localhost:8787). Run the game rule tests with `pnpm test`.

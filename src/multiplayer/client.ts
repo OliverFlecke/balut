@@ -6,7 +6,7 @@ import type {
 	ServerMessage,
 } from "../worker/room";
 
-// Empty in production (same origin). Set to e.g. http://localhost:8787 for `wrangler dev`.
+// Empty in production (same origin). Set to e.g. http://localhost:8787 for `cf dev`.
 const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "";
 const SESSION_KEY = "balut.session";
 

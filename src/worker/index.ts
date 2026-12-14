@@ -1,4 +1,5 @@
-/// <reference types="@cloudflare/workers-types" />
+import handler from "vinext/server/app-router-entry";
+
 export { GameRoom } from "./GameRoom";
 
 // Same alphabet as before, without I, L, O, 0, 1 so codes are easy to read out loud.
@@ -11,7 +12,11 @@ const CORS = {
 };
 
 export default {
-	async fetch(request: Request, env: Env): Promise<Response> {
+	async fetch(
+		request: Request,
+		env: Env,
+		ctx: ExecutionContext,
+	): Promise<Response> {
 		const url = new URL(request.url);
 
 		if (request.method === "OPTIONS") {
@@ -22,7 +27,9 @@ export default {
 			// Retry on the rare collision with an existing code.
 			for (let attempt = 0; attempt < 5; attempt++) {
 				const code = randomCode();
-				const stub = env.GAME_ROOM.get(env.GAME_ROOM.idFromName(code));
+				const stub = ctx.exports.GameRoom.get(
+					ctx.exports.GameRoom.idFromName(code),
+				);
 				if (await stub.init(code)) {
 					return json({ code }, 201);
 				}
@@ -34,10 +41,16 @@ export default {
 		if (match && request.headers.get("Upgrade") === "websocket") {
 			const code = match[1].toUpperCase();
 			if (!CODE_RE.test(code)) return json({ error: "not_found" }, 404);
-			return env.GAME_ROOM.get(env.GAME_ROOM.idFromName(code)).fetch(request);
+			return ctx.exports.GameRoom.get(
+				ctx.exports.GameRoom.idFromName(code),
+			).fetch(request);
 		}
 
-		return json({ error: "not_found" }, 404);
+		if (url.pathname.startsWith("/api/"))
+			return json({ error: "not_found" }, 404);
+
+		// Everything else is the vinext App Router.
+		return handler.fetch(request, env, ctx);
 	},
 } satisfies ExportedHandler<Env>;
 

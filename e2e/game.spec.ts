@@ -33,6 +33,13 @@ const test = base.extend<{ open: Open }>({
 	},
 });
 
+// The app is server-rendered, so wait for hydration before clicking; a click
+// that lands first is a native form submit.
+const visit = async (page: Page, url: string) => {
+	await page.goto(url);
+	await page.waitForLoadState("networkidle");
+};
+
 const rollButton = (page: Page) =>
 	page.getByRole("button", { name: "Roll", exact: true });
 
@@ -49,7 +56,7 @@ const rowOf = (board: Locator, category: string) =>
 // Anna creates the game and Ben joins from the link. Stops in the lobby.
 async function createAndJoin(open: Open, hostOpts?: OpenOptions) {
 	const anna = await open(hostOpts);
-	await anna.goto("/multiplayer");
+	await visit(anna, "/multiplayer");
 	await anna.getByPlaceholder("Your name").fill("Anna");
 	await anna
 		.getByRole("button", { name: "Create new game", exact: true })
@@ -61,7 +68,7 @@ async function createAndJoin(open: Open, hostOpts?: OpenOptions) {
 	).toBeVisible();
 
 	const ben = await open();
-	await ben.goto(`/game?code=${code}`);
+	await visit(ben, `/game?code=${code}`);
 	await ben.getByPlaceholder("Your name").fill("Ben");
 	await ben.getByRole("button", { name: "Join", exact: true }).click();
 	await expect(anna.getByText("Ben", { exact: true })).toBeVisible();
@@ -208,7 +215,7 @@ test("a late joiner is turned away once the game has started", async ({
 }) => {
 	const { code } = await startGame(open);
 	const late = await open();
-	await late.goto(`/game?code=${code}`);
+	await visit(late, `/game?code=${code}`);
 	await late.getByPlaceholder("Your name").fill("Late");
 	await late.getByRole("button", { name: "Join", exact: true }).click();
 	await expect(late.getByText("This game has already started")).toBeVisible();

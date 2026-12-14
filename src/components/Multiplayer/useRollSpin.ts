@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useState } from "react";
+import { playDiceRattle } from "../../shared/diceSound";
 import { doRoll, type Roll } from "../../shared/game";
 import type { Room } from "../../worker/room";
 
@@ -17,16 +18,17 @@ export function useRollSpin(room: Room | null, hasError: boolean) {
 	const locked = room?.turn.locked;
 	const [spin, setSpin] = useState<{ from: number; timeUp: boolean }>();
 	const [faces, setFaces] = useState<Roll>();
-	const spinning = !!spin && !(spin.timeUp && (n !== spin.from || hasError));
+	// The roll window: runs for every roll, so the sound plays regardless of motion settings.
+	const rolling = !!spin && !(spin.timeUp && (n !== spin.from || hasError));
+	// Only the visual spin is skipped for reduced motion.
+	const spinning = rolling && typeof window !== "undefined" && motionAllowed();
 
 	// `rollNo` is the count the roll will reach. Called on click, before the
 	// server answers, so the spin starts at once.
 	const startSpin = useCallback((rollNo: number) => {
-		if (motionAllowed()) {
-			setSpin((s) =>
-				s?.from === rollNo - 1 ? s : { from: rollNo - 1, timeUp: false },
-			);
-		}
+		setSpin((s) =>
+			s?.from === rollNo - 1 ? s : { from: rollNo - 1, timeUp: false },
+		);
 	}, []);
 
 	// Other players' rolls arrive only as state, so start the spin when the count moves.
@@ -48,6 +50,10 @@ export function useRollSpin(room: Room | null, hasError: boolean) {
 	useEffect(() => {
 		if (spin?.timeUp && (n !== spin.from || hasError)) setSpin(undefined);
 	}, [spin, n, hasError]);
+
+	useEffect(() => {
+		if (rolling) return playDiceRattle();
+	}, [rolling]);
 
 	useEffect(() => {
 		if (!spinning || !locked) return;

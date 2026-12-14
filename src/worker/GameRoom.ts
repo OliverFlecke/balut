@@ -1,4 +1,3 @@
-/// <reference types="@cloudflare/workers-types" />
 import { DurableObject } from "cloudflare:workers";
 import {
 	cryptoRng,

@@ -7,6 +7,7 @@ import { Dice } from "./Dice";
 
 const DICE_KEYS = ["dice-0", "dice-1", "dice-2", "dice-3", "dice-4"];
 
+import { playDiceRattle } from "../../shared/diceSound";
 import { doRoll } from "../../shared/game";
 import { ClearBoard } from "./state/actions/ClearBoard";
 import { ResetRollAction } from "./state/actions/ResetRollAction";
@@ -33,9 +34,11 @@ export const Game = ({ onTurnFinished }: GameProps) => {
 		const interval = setInterval(() => {
 			setRoll(doRoll(state.locked, state.roll));
 		}, 50);
+		const stopRattle = playDiceRattle();
 
 		setTimeout(() => {
 			clearInterval(interval);
+			stopRattle();
 			dispatch(new RollAction());
 		}, 1000);
 	}, [state]);

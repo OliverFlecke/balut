@@ -2,6 +2,7 @@ import { useCallback } from "react";
 import type { Category } from "../../Category";
 import { Td } from "../../styles/table";
 import type { Value, WriteValue } from "../Game/state/GameState";
+import styles from "./Cell.module.css";
 
 interface CellProps {
 	category: Category;
@@ -50,8 +51,8 @@ type TdCellProps = {
 const TdCell = (props: TdCellProps) => (
 	<Td
 		{...props}
-		className={`py-1 h-8 select-none bg-gray-300 dark:bg-gray-700 ${
-			props.variant === "suggestion" ? "text-blue-600 dark:text-blue-400" : ""
+		className={`${styles.cell} ${
+			props.variant === "suggestion" ? styles.suggestion : ""
 		}`}
 	/>
 );

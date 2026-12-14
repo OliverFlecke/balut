@@ -66,14 +66,14 @@ export const Game = ({ onTurnFinished }: GameProps) => {
 	}, []);
 
 	return (
-		<div className="flex flex-col items-center">
+		<div className="center-column">
 			<Board roll={state.roll} values={state.values} writeValue={writeValue} />
 			<h3>
 				{state.rollNumber === 0
 					? "Roll your dice!"
 					: `Roll #${state.rollNumber} of 3`}
 			</h3>
-			<div className="flex justify-center flex-wrap">
+			<div className="wrap-center">
 				{DICE_KEYS.map((key, i) => (
 					<Dice
 						key={key}
@@ -85,7 +85,7 @@ export const Game = ({ onTurnFinished }: GameProps) => {
 				))}
 			</div>
 
-			<div className="flex my-2">
+			<div className="button-row">
 				<Button
 					variant={state.rollNumber === 3 ? "disabled" : "primary"}
 					onClick={executeRoll}

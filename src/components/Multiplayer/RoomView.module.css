@@ -1,0 +1,38 @@
+.room {
+	width: 100%;
+}
+
+.shareLink {
+	word-break: break-all;
+	text-align: center;
+}
+
+.playerList {
+	list-style: none;
+	padding: 0;
+}
+
+.boards {
+	display: grid;
+	width: 100%;
+	gap: calc(var(--spacing) * 4);
+	justify-items: center;
+}
+
+@media (min-width: 64rem) {
+	.twoColumns {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+.board {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	width: 100%;
+	border-radius: var(--radius);
+}
+
+.focused {
+	box-shadow: 0 0 0 2px var(--color-blue-500);
+}

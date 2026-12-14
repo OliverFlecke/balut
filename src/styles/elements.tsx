@@ -1,3 +1,5 @@
+import styles from "./elements.module.css";
+
 interface DefaultProps {
 	children?: React.ReactNode;
 	className?: string;
@@ -13,29 +15,17 @@ export const Button = (
 ) => (
 	<button
 		{...props}
-		className={`rounded p-2 pr-3 pl-3 m-1 text-xl ${buttonColor(
-			props.variant,
-		)} ${props.className}`}
+		className={`${styles.button} ${props.variant === "disabled" ? styles.disabled : ""} ${props.className ?? ""}`}
 	/>
 );
 
-function buttonColor(variant?: ButtonVariant) {
-	switch (variant) {
-		case "disabled":
-			return "bg-gray-400 dark:bg-gray-700 cursor-not-allowed";
-
-		default:
-			return "bg-blue-400";
-	}
-}
-
 export const Ul = (props: DefaultProps) => (
-	<ul className={`inline p-0 m-0 list-none ${props.className}`}>
+	<ul className={`${styles.list} ${props.className ?? ""}`}>
 		{props.children}
 	</ul>
 );
 export const Li = (props: DefaultProps) => (
-	<li className={`flex justify-between ${props.className}`}>
+	<li className={`${styles.item} ${props.className ?? ""}`}>
 		{props.children}
 	</li>
 );
@@ -46,10 +36,7 @@ export const H3 = (
 		HTMLHeadingElement
 	>,
 ) => (
-	<h3
-		{...props}
-		className={`p-0 m-0 mb-2 text-xl text-center text-gray-700 dark:text-gray-400 ${props.className}`}
-	/>
+	<h3 {...props} className={`${styles.heading3} ${props.className ?? ""}`} />
 );
 
 export const H4 = (
@@ -58,10 +45,7 @@ export const H4 = (
 		HTMLHeadingElement
 	>,
 ) => (
-	<h4
-		{...props}
-		className={`text-lg my-2 text-gray-700 dark:text-gray-400 ${props.className}`}
-	/>
+	<h4 {...props} className={`${styles.heading4} ${props.className ?? ""}`} />
 );
 
 export const Form = (
@@ -69,7 +53,7 @@ export const Form = (
 		React.FormHTMLAttributes<HTMLFormElement>,
 		HTMLFormElement
 	>,
-) => <form {...props} className="w-full flex flex-col" />;
+) => <form {...props} className={styles.form} />;
 
 export const Input = (
 	props: React.DetailedHTMLProps<
@@ -77,8 +61,5 @@ export const Input = (
 		HTMLInputElement
 	>,
 ) => (
-	<input
-		{...props}
-		className={`border rounded p-2 my-2 ${props.className ?? ""}`}
-	/>
+	<input {...props} className={`${styles.input} ${props.className ?? ""}`} />
 );

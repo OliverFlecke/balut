@@ -10,6 +10,7 @@ import { Button, H3 } from "../../styles/elements";
 import type { Player, Room } from "../../worker/room";
 import { Board } from "../Board/Board";
 import { Dice } from "../Game/Dice";
+import styles from "./RoomView.module.css";
 import { useRollSpin } from "./useRollSpin";
 
 const ERROR_TEXT: Record<ClientError, string> = {
@@ -89,9 +90,9 @@ export const RoomView = ({ code, session }: RoomViewProps) => {
 	if (room.status === "lobby") {
 		const link = `${window.location.origin}/game?code=${code}`;
 		return (
-			<div className="flex flex-col items-center">
+			<div className="center-column">
 				<H3>Game {code}</H3>
-				<p className="break-all text-center">Share this link: {link}</p>
+				<p className={styles.shareLink}>Share this link: {link}</p>
 				<Button onClick={() => navigator.clipboard.writeText(link)}>
 					Copy link
 				</Button>
@@ -127,11 +128,11 @@ export const RoomView = ({ code, session }: RoomViewProps) => {
 				);
 
 	return (
-		<div className="flex flex-col items-center w-full">
+		<div className={`center-column ${styles.room}`}>
 			<h3>{heading}</h3>
 			{room.status === "playing" && (
 				<>
-					<div className="flex justify-center flex-wrap">
+					<div className="wrap-center">
 						{DICE_KEYS.map((key, i) => (
 							<Dice
 								key={key}
@@ -144,7 +145,7 @@ export const RoomView = ({ code, session }: RoomViewProps) => {
 							/>
 						))}
 					</div>
-					<div className="flex my-2">
+					<div className="button-row">
 						<Button
 							variant={canRoll ? "primary" : "disabled"}
 							disabled={!canRoll}
@@ -166,13 +167,13 @@ export const RoomView = ({ code, session }: RoomViewProps) => {
 			{error && <p>{ERROR_TEXT[error]}</p>}
 
 			<div
-				className={`grid w-full gap-4 justify-items-center ${boards.length > 1 ? "lg:grid-cols-2" : ""}`}
+				className={`${styles.boards} ${boards.length > 1 ? styles.twoColumns : ""}`}
 			>
 				{boards.map((p) => (
 					<section
 						key={p.id}
 						id={`board-${p.id}`}
-						className={`flex flex-col items-center w-full rounded ${p.id === focusId ? "ring-2 ring-blue-500" : ""}`}
+						className={`${styles.board} ${p.id === focusId ? styles.focused : ""}`}
 					>
 						<h4>
 							{p.name}
@@ -191,7 +192,7 @@ export const RoomView = ({ code, session }: RoomViewProps) => {
 };
 
 const PlayerList = ({ room, youId }: { room: Room; youId?: string }) => (
-	<ul className="list-none p-0">
+	<ul className={styles.playerList}>
 		{room.players.map((p, i) => (
 			<li key={p.id}>
 				{p.name}

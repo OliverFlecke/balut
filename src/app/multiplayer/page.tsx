@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { createGame, saveSession } from "../../multiplayer/client";
 import { Button, Form, H3, Input } from "../../styles/elements";
+import styles from "./page.module.css";
 
 export default function MultiplayerPage() {
 	const router = useRouter();
@@ -41,17 +42,17 @@ export default function MultiplayerPage() {
 	};
 
 	return (
-		<div className="flex flex-col w-full max-w-md mx-auto">
-			<Link href="/" className="self-start mb-4 text-gray-500 no-underline">
+		<div className={styles.page}>
+			<Link href="/" className={styles.back}>
 				{"< Back"}
 			</Link>
-			<div className="mb-8">
+			<div className={styles.nameField}>
 				<Input
 					value={name}
 					onChange={(e) => setName(e.target.value)}
 					placeholder="Your name"
 					maxLength={20}
-					className="w-full bg-white text-lg shadow-md"
+					className={styles.nameInput}
 				/>
 			</div>
 			<Form onSubmit={create}>
@@ -59,7 +60,7 @@ export default function MultiplayerPage() {
 					Create new game
 				</Button>
 			</Form>
-			<div className="w-full h-px my-6 bg-gray-500" />
+			<div className={styles.divider} />
 			<Form onSubmit={join}>
 				<H3>Join a game</H3>
 				<Input
@@ -70,7 +71,7 @@ export default function MultiplayerPage() {
 				/>
 				<Button type="submit">Join</Button>
 			</Form>
-			{error && <p className="text-center">{error}</p>}
+			{error && <p className={styles.error}>{error}</p>}
 		</div>
 	);
 }

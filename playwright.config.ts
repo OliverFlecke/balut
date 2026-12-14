@@ -2,7 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 const PORT = 8787;
 
-// Tests run against the real app: the static build served by the Worker through `wrangler dev`.
+// Tests run against the real app: the app served by the Worker through `cf dev`.
 export default defineConfig({
 	testDir: "e2e",
 	fullyParallel: true,
@@ -15,7 +15,7 @@ export default defineConfig({
 	},
 	projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
 	webServer: {
-		command: `pnpm build && wrangler dev --port ${PORT} --ip 127.0.0.1 --show-interactive-dev-session=false`,
+		command: `pnpm build && pnpm start --port ${PORT} --host 127.0.0.1 --strictPort`,
 		url: `http://127.0.0.1:${PORT}/multiplayer`,
 		reuseExistingServer: !process.env.CI,
 		timeout: 180_000,

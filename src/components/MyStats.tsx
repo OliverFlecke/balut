@@ -5,11 +5,11 @@ import { useEffect, useState } from "react";
 interface Summary {
 	played: number;
 	wins?: number | null;
+	total: number | null;
 	average: number | null;
 	best: number | null;
+	worst: number | null;
 }
-
-// null = no games of that type yet.
 
 interface Stats {
 	multiplayer: Summary | null;
@@ -31,25 +31,48 @@ export const MyStats = () => {
 
 	return (
 		<>
-			<h3>Multiplayer</h3>
+			<SummaryBlock title="Multiplayer" s={stats.multiplayer} showWins />
+			<SummaryBlock title="Single player (self-reported)" s={stats.single} />
+		</>
+	);
+};
+
+const SummaryBlock = ({
+	title,
+	s,
+	showWins,
+}: {
+	title: string;
+	s: Summary | null;
+	showWins?: boolean;
+}) => {
+	const played = s?.played ?? 0;
+	const winRate =
+		showWins && played > 0
+			? `${Math.round(((s?.wins ?? 0) / played) * 100)}%`
+			: "-";
+	return (
+		<>
+			<h3>{title}</h3>
 			<dl>
 				<dt>Games played</dt>
-				<dd>{stats.multiplayer?.played ?? 0}</dd>
-				<dt>Wins</dt>
-				<dd>{stats.multiplayer?.wins ?? 0}</dd>
+				<dd>{played}</dd>
+				{showWins && (
+					<>
+						<dt>Wins</dt>
+						<dd>{s?.wins ?? 0}</dd>
+						<dt>Win rate</dt>
+						<dd>{winRate}</dd>
+					</>
+				)}
+				<dt>Total points</dt>
+				<dd>{s?.total ?? 0}</dd>
 				<dt>Average score</dt>
-				<dd>{stats.multiplayer?.average ?? "-"}</dd>
+				<dd>{s?.average ?? "-"}</dd>
 				<dt>Best score</dt>
-				<dd>{stats.multiplayer?.best ?? "-"}</dd>
-			</dl>
-			<h3>Single player (self-reported)</h3>
-			<dl>
-				<dt>Games played</dt>
-				<dd>{stats.single?.played ?? 0}</dd>
-				<dt>Average score</dt>
-				<dd>{stats.single?.average ?? "-"}</dd>
-				<dt>Best score</dt>
-				<dd>{stats.single?.best ?? "-"}</dd>
+				<dd>{s?.best ?? "-"}</dd>
+				<dt>Worst score</dt>
+				<dd>{s?.worst ?? "-"}</dd>
 			</dl>
 		</>
 	);

@@ -20,6 +20,11 @@ export const Navigation = () => (
 					Multiplayer
 				</Link>
 			</Li>
+			<Li>
+				<Link href="/stats" className={styles.link}>
+					Stats
+				</Link>
+			</Li>
 		</Ul>
 	</nav>
 );

@@ -60,7 +60,7 @@ export default {
 			if (!session)
 				return Response.json({ error: "unauthorized" }, { status: 401 });
 			const rows = await env.DB.prepare(
-				"SELECT r.game_type, COUNT(*) AS played, SUM(r.game_type = 'multiplayer' AND r.score = (SELECT MAX(g.score) FROM game_results g WHERE g.game_id = r.game_id)) AS wins, ROUND(AVG(r.score), 1) AS average, MAX(r.score) AS best FROM game_results r WHERE r.user_id = ? GROUP BY r.game_type",
+				"SELECT r.game_type, COUNT(*) AS played, SUM(r.game_type = 'multiplayer' AND r.score = (SELECT MAX(g.score) FROM game_results g WHERE g.game_id = r.game_id)) AS wins, SUM(r.score) AS total, ROUND(AVG(r.score), 1) AS average, MAX(r.score) AS best, MIN(r.score) AS worst FROM game_results r WHERE r.user_id = ? GROUP BY r.game_type",
 			)
 				.bind(session.sub)
 				.all<{ game_type: string }>();
@@ -70,6 +70,73 @@ export default {
 			return Response.json({
 				multiplayer: byType.multiplayer ?? null,
 				single: byType.single ?? null,
+			});
+		}
+		if (url.pathname === "/api/stats/games" && request.method === "GET") {
+			const session = await me(request, env);
+			if (!session)
+				return Response.json({ error: "unauthorized" }, { status: 401 });
+			const size = 20;
+			const page = Math.max(
+				1,
+				Number.parseInt(url.searchParams.get("page") ?? "1", 10) || 1,
+			);
+			// Placement and player count are derived from the rows of each game.
+			// Player count only counts signed-in players.
+			const [count, rows] = await Promise.all([
+				env.DB.prepare(
+					"SELECT COUNT(*) AS total FROM game_results WHERE user_id = ?",
+				)
+					.bind(session.sub)
+					.first<{ total: number }>(),
+				env.DB.prepare(
+					`SELECT r.game_id, r.game_type, r.finished_at, r.score,
+						CASE WHEN r.game_type = 'multiplayer' THEN (SELECT COUNT(*) FROM game_results g WHERE g.game_id = r.game_id) END AS player_count,
+						CASE WHEN r.game_type = 'multiplayer' THEN (SELECT COUNT(*) FROM game_results g WHERE g.game_id = r.game_id AND g.score > r.score) + 1 END AS placement
+					FROM game_results r WHERE r.user_id = ?
+					ORDER BY r.finished_at DESC, r.id DESC LIMIT ? OFFSET ?`,
+				)
+					.bind(session.sub, size, (page - 1) * size)
+					.all(),
+			]);
+			return Response.json({
+				page,
+				size,
+				total: count?.total ?? 0,
+				games: rows.results,
+			});
+		}
+		const gameMatch = url.pathname.match(/^\/api\/stats\/games\/([^/]+)$/);
+		if (gameMatch && request.method === "GET") {
+			const session = await me(request, env);
+			if (!session)
+				return Response.json({ error: "unauthorized" }, { status: 401 });
+			const gameId = gameMatch[1];
+			const { results } = await env.DB.prepare(
+				"SELECT user_id, game_type, finished_at, score, board FROM game_results WHERE game_id = ? ORDER BY score DESC",
+			)
+				.bind(gameId)
+				.all<{
+					user_id: string;
+					game_type: string;
+					finished_at: string;
+					score: number;
+					board: string;
+				}>();
+			// Only players in the game can see it. Other players are anonymous here: no user IDs.
+			if (!results.some((r) => r.user_id === session.sub))
+				return Response.json({ error: "not_found" }, { status: 404 });
+			const mine = results.find((r) => r.user_id === session.sub);
+			return Response.json({
+				game_id: gameId,
+				game_type: mine?.game_type,
+				finished_at: mine?.finished_at,
+				players: results.map((r) => ({
+					you: r.user_id === session.sub,
+					score: r.score,
+					placement: 1 + results.filter((o) => o.score > r.score).length,
+					board: JSON.parse(r.board),
+				})),
 			});
 		}
 		if (url.pathname === "/api/stats/single" && request.method === "POST") {

@@ -128,7 +128,7 @@ test("spectators see the spin too, then the active player's suggestions", async 
 	const annaOnBen = boardOf(ben, "Anna");
 	const start = Date.now();
 	await rollButton(anna).click();
-	await expect(annaOnBen.locator(".text-blue-600").first()).toBeVisible({
+	await expect(annaOnBen.locator('[class*="suggestion"]').first()).toBeVisible({
 		timeout: 5000,
 	});
 	expect(Date.now() - start).toBeGreaterThanOrEqual(900);

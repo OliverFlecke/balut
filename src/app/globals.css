@@ -1,7 +1,131 @@
-@import "tailwindcss";
+/* Design tokens. Colours and sizes match the Tailwind v4 values the UI used before the migration. */
+:root {
+	--color-white: #fff;
+	--color-blue-400: lab(65.0361% -1.42065 -56.9802);
+	--color-blue-500: lab(54.1736% 13.3369 -74.6839);
+	--color-blue-600: lab(44.0605% 29.0279 -86.0352);
+	--color-gray-200: lab(91.6229% -0.159115 -2.26791);
+	--color-gray-300: lab(85.1236% -0.612259 -3.7138);
+	--color-gray-400: lab(65.9269% -0.832707 -8.17473);
+	--color-gray-500: lab(47.7841% -0.393182 -10.0268);
+	--color-gray-700: lab(27.1134% -0.956401 -12.3224);
+	--color-gray-900: lab(8.11897% 0.811279 -12.254);
 
-html {
-	background-color: black;
+	--spacing: 0.25rem;
+	--radius: 0.25rem;
+	--container-sm: 24rem;
+	--container-md: 28rem;
+	--container-3xl: 48rem;
+	--shadow-md: 0 4px 6px -1px #0000001a, 0 2px 4px -2px #0000001a;
+
+	--text-lg: 1.125rem;
+	--leading-lg: calc(1.75 / 1.125);
+	--text-xl: 1.25rem;
+	--leading-xl: calc(1.75 / 1.25);
+	--text-2xl: 1.5rem;
+	--leading-2xl: calc(2 / 1.5);
+	--text-5xl: 3rem;
+	--leading-5xl: 1;
+
+	--font-sans:
+		-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+		"Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+		"Segoe UI Symbol", "Noto Color Emoji";
 	--font-family-display: Futura, sans-serif;
 	--font-family-body: Futura, sans-serif;
+}
+
+/* Reset: the parts of Tailwind's preflight this app relies on. */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	border: 0 solid;
+	margin: 0;
+	padding: 0;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	tab-size: 4;
+	line-height: 1.5;
+	font-family: var(--font-sans);
+	-webkit-tap-highlight-color: transparent;
+	background-color: #000;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-size: inherit;
+	font-weight: inherit;
+}
+
+a {
+	color: inherit;
+	text-decoration: inherit;
+}
+
+b,
+strong {
+	font-weight: bolder;
+}
+
+ul,
+ol,
+menu {
+	list-style: none;
+}
+
+table {
+	border-collapse: collapse;
+	border-color: inherit;
+	text-indent: 0;
+}
+
+svg {
+	display: block;
+	vertical-align: middle;
+}
+
+button,
+input,
+select,
+textarea {
+	font: inherit;
+	letter-spacing: inherit;
+	color: inherit;
+	background-color: transparent;
+	border-radius: 0;
+}
+
+button,
+input:where([type="button"], [type="reset"], [type="submit"]) {
+	appearance: button;
+}
+
+::placeholder {
+	opacity: 1;
+	color: color-mix(in oklab, currentcolor 50%, transparent);
+}
+
+/* Shared layout, used by more than one component. */
+.center-column {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.wrap-center {
+	display: flex;
+	justify-content: center;
+	flex-wrap: wrap;
+}
+
+.button-row {
+	display: flex;
+	margin-block: calc(var(--spacing) * 2);
 }

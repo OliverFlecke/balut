@@ -1,23 +1,22 @@
 import Link from "next/link";
 import { Li, Ul } from "../styles/elements";
-
-const linkClasses = "text-lg mx-2 pointer no-underline text-blue-400";
+import styles from "./Navigation.module.css";
 
 export const Navigation = () => (
 	<nav>
-		<Ul className="flex flex-row">
+		<Ul>
 			<Li>
-				<Link href="/" className={linkClasses}>
+				<Link href="/" className={styles.link}>
 					Game
 				</Link>
 			</Li>
 			<Li>
-				<Link href="/rules" className={linkClasses}>
+				<Link href="/rules" className={styles.link}>
 					Rules
 				</Link>
 			</Li>
 			<Li>
-				<Link href="/multiplayer" className={linkClasses}>
+				<Link href="/multiplayer" className={styles.link}>
 					Multiplayer
 				</Link>
 			</Li>

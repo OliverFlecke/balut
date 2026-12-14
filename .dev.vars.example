@@ -1,0 +1,2 @@
+OIDC_CLIENT_ID=your-auth0-client-id
+SESSION_SECRET=generate-with-openssl-rand-base64-32

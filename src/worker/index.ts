@@ -1,4 +1,5 @@
 import handler from "vinext/server/app-router-entry";
+import { callback, login, logout, me } from "./auth";
 
 export { GameRoom } from "./GameRoom";
 
@@ -45,6 +46,14 @@ export default {
 				ctx.exports.GameRoom.idFromName(code),
 			).fetch(request);
 		}
+
+		if (url.pathname === "/auth/login") return login(request, env);
+		if (url.pathname === "/auth/callback") return callback(request, env);
+		if (url.pathname === "/auth/logout" && request.method === "POST")
+			return logout(request, env);
+		// No CORS here: the session is user-specific and must stay same-origin.
+		if (url.pathname === "/api/me")
+			return Response.json(await me(request, env));
 
 		if (url.pathname.startsWith("/api/"))
 			return json({ error: "not_found" }, 404);

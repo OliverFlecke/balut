@@ -26,3 +26,9 @@
 	line-height: var(--leading-5xl);
 	text-decoration-line: none;
 }
+
+.nav {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+}

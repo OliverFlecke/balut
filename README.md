@@ -9,13 +9,13 @@ A small front-end version of the [Balut](<https://en.wikipedia.org/wiki/Balut_(g
 Install dependencies with `pnpm install`.
 Run single player locally on [localhost:3000](http://localhost:3000) with `pnpm dev`.
 
-Multiplayer runs in a Cloudflare Worker with a Durable Object per game, so test it with the built app on one origin:
+Multiplayer and login run in a Cloudflare Worker with a Durable Object per game, so test them with the built app on one origin. Stop `pnpm dev` first, since both use port 3000:
 
 ```sh
-pnpm exec cf dev --port 8787
+pnpm exec cf dev --port 3000
 ```
 
-This serves the app and the game API on [localhost:8787](http://localhost:8787). Run the game rule tests with `pnpm test`.
+This serves the app, the game API and `/auth/*` on [localhost:3000](http://localhost:3000). Login needs `.dev.vars` with `OIDC_CLIENT_ID` and `SESSION_SECRET` (see `.dev.vars.example`), and the Auth0 app must list `http://localhost:3000/auth/callback` as a callback URL. Run the game rule tests with `pnpm test`.
 
 ## Deployment
 

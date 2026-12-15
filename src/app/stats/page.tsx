@@ -8,7 +8,7 @@ import { useGame, useGames } from "@/api/queries";
 import styles from "@/app/stats/page.module.css";
 import { Board } from "@/components/Board/Board";
 import { MyStats } from "@/components/MyStats";
-import { H3, H4 } from "@/styles/elements";
+import { Button, H3, H4 } from "@/styles/elements";
 
 const localDate = (sqlTime: string) =>
 	new Date(`${sqlTime.replace(" ", "T")}Z`).toLocaleString();
@@ -40,14 +40,27 @@ function StatsRoute() {
 function SignedOut() {
 	return (
 		<p>
-			<Link href="/auth/login">Log in</Link> to see your games.
+			<Link href="/auth/login" prefetch={false}>
+				Log in
+			</Link>{" "}
+			to see your games.
 		</p>
 	);
 }
 
+function LoadError({ onRetry }: { onRetry: () => void }) {
+	return (
+		<div>
+			<p>Couldn't load your games.</p>
+			<Button onClick={onRetry}>Try again</Button>
+		</div>
+	);
+}
+
 function GameListView({ page }: { page: number }) {
-	const { data, error } = useGames(page);
+	const { data, error, refetch } = useGames(page);
 	if (isStatus(error, 401)) return <SignedOut />;
+	if (error) return <LoadError onRetry={refetch} />;
 	if (!data) return null;
 	const lastPage = Math.max(1, Math.ceil(data.total / data.size));
 
@@ -55,7 +68,10 @@ function GameListView({ page }: { page: number }) {
 		<>
 			<H3>Your games</H3>
 			{data.games.length === 0 ? (
-				<p>No finished games yet.</p>
+				<p>
+					No finished games yet. Finish a game while signed in and it will
+					appear here. <Link href="/">Play a game</Link>
+				</p>
 			) : (
 				<table className={styles.table}>
 					<thead>
@@ -112,9 +128,10 @@ function Pager({ page, lastPage }: { page: number; lastPage: number }) {
 }
 
 function GameView({ id }: { id: string }) {
-	const { data, error } = useGame(id);
+	const { data, error, refetch } = useGame(id);
 	if (isStatus(error, 401)) return <SignedOut />;
 	if (isStatus(error, 404)) return <p>Game not found.</p>;
+	if (error) return <LoadError onRetry={refetch} />;
 	if (!data) return null;
 
 	return (

@@ -63,10 +63,11 @@ export const useMe = () =>
 		retry: shouldRetry,
 	});
 
-export const useMyStats = () =>
+export const useMyStats = (enabled: boolean) =>
 	useQuery({
 		queryKey: ["stats", "me"],
 		queryFn: () => request<Stats>("/api/stats/me"),
+		enabled,
 		retry: shouldRetry,
 	});
 

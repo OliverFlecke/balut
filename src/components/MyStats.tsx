@@ -1,10 +1,11 @@
 "use client";
 
-import { type Summary, useMyStats } from "../api/queries";
+import { type Summary, useMe, useMyStats } from "../api/queries";
 
-// Renders nothing unless signed in (the API returns 401 otherwise).
+// Renders nothing unless signed in. The query is disabled while signed out, since the API returns 401.
 export const MyStats = () => {
-	const { data: stats } = useMyStats();
+	const { data: user } = useMe();
+	const { data: stats } = useMyStats(!!user);
 
 	if (!stats) return null;
 

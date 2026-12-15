@@ -2,7 +2,6 @@
 
 import { useMe, useSubmitSingle } from "@/api/queries";
 import { Game } from "@/components/Game/Game";
-import { MyStats } from "@/components/MyStats";
 import type { BalutValues } from "@/shared/game";
 import { isFinishedBoard } from "@/shared/rules";
 
@@ -17,10 +16,5 @@ export default function HomePage() {
 		submit.mutate({ values, gameId: crypto.randomUUID() });
 	};
 
-	return (
-		<>
-			<Game onTurnFinished={submitFinished} />
-			<MyStats />
-		</>
-	);
+	return <Game onTurnFinished={submitFinished} />;
 }

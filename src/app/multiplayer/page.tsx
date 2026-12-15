@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useCreateGame } from "@/api/queries";
 import styles from "@/app/multiplayer/page.module.css";
-import { MyStats } from "@/components/MyStats";
 import { saveSession } from "@/multiplayer/client";
 import { Button, Form, H3, Input } from "@/styles/elements";
 
@@ -75,7 +74,6 @@ export default function MultiplayerPage() {
 				<Button type="submit">Join</Button>
 			</Form>
 			{error && <p className={styles.error}>{error}</p>}
-			<MyStats />
 		</div>
 	);
 }

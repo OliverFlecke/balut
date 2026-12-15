@@ -1,3 +1,10 @@
+.divider {
+	width: 100%;
+	margin: calc(var(--spacing) * 3) 0 calc(var(--spacing) * 2);
+	border: none;
+	border-top: 1px solid var(--color-gray-400);
+}
+
 .controls {
 	display: flex;
 	justify-content: flex-end;

@@ -3,7 +3,7 @@ import { Li, Ul } from "../styles/elements";
 import styles from "./Navigation.module.css";
 
 export const Navigation = () => (
-	<nav>
+	<nav className={styles.nav}>
 		<Ul>
 			<Li>
 				<Link href="/" className={styles.link}>
@@ -13,11 +13,6 @@ export const Navigation = () => (
 			<Li>
 				<Link href="/rules" className={styles.link}>
 					Rules
-				</Link>
-			</Li>
-			<Li>
-				<Link href="/multiplayer" className={styles.link}>
-					Multiplayer
 				</Link>
 			</Li>
 			<Li>

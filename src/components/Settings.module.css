@@ -1,0 +1,29 @@
+.wrapper {
+	width: 100%;
+}
+
+.column {
+	display: flex;
+	flex-direction: column;
+	gap: calc(var(--spacing) * 3);
+	width: 100%;
+	max-width: var(--container-sm);
+}
+
+.back {
+	display: inline-flex;
+	align-items: center;
+	gap: calc(var(--spacing) * 1);
+	color: var(--color-blue-400);
+	text-decoration-line: none;
+	font-size: var(--text-lg);
+	line-height: var(--leading-lg);
+}
+
+.option {
+	display: flex;
+	align-items: center;
+	gap: calc(var(--spacing) * 2);
+	font-size: var(--text-lg);
+	line-height: var(--leading-lg);
+}

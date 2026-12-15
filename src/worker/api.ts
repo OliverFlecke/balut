@@ -1,5 +1,5 @@
-import { isFinishedBoard, totalScore } from "../shared/rules";
-import { me } from "./auth";
+import { isFinishedBoard, totalScore } from "@/shared/rules";
+import { me } from "@/worker/auth";
 
 // Same alphabet as before, without I, L, O, 0, 1 so codes are easy to read out loud.
 const ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
@@ -129,7 +129,7 @@ export async function getGame(
 	)
 		.bind(gameId)
 		.all<{
-			user_id: string;
+			user_id: string | null;
 			game_type: string;
 			finished_at: string;
 			score: number;
@@ -152,6 +152,9 @@ export async function getGame(
 }
 
 // POST /api/stats/single
+// The client sends one UUID per finished board, so a retried submit is ignored.
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 export async function saveSingleGame(
 	request: Request,
 	env: Env,
@@ -160,16 +163,20 @@ export async function saveSingleGame(
 	if (!session) return unauthorized();
 	const body = (await request.json().catch(() => null)) as {
 		values?: unknown;
+		gameId?: unknown;
 	} | null;
-	const values = body?.values;
+	const { values, gameId } = body ?? {};
 	if (!isFinishedBoard(values))
 		return Response.json({ error: "bad_board" }, { status: 400 });
+	if (typeof gameId !== "string" || !UUID.test(gameId))
+		return Response.json({ error: "bad_game_id" }, { status: 400 });
 	// Score is recomputed here, not trusted from the client.
 	await env.DB.prepare(
-		"INSERT INTO game_results (game_id, user_id, game_type, score, board) VALUES (?, ?, 'single', ?, ?)",
+		"INSERT OR IGNORE INTO game_results (id, game_id, user_id, game_type, score, board) VALUES (?, ?, ?, 'single', ?, ?)",
 	)
 		.bind(
 			crypto.randomUUID(),
+			gameId,
 			session.sub,
 			totalScore(values),
 			JSON.stringify(values),

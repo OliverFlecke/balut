@@ -2,7 +2,7 @@
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { type PropsWithChildren, useState } from "react";
-import { shouldRetry } from "../api/http";
+import { shouldRetry } from "@/api/http";
 
 export function Providers({ children }: PropsWithChildren) {
 	const [queryClient] = useState(

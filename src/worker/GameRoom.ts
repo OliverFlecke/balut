@@ -1,6 +1,6 @@
 import { DurableObject } from "cloudflare:workers";
-import { totalScore } from "../shared/rules";
-import { me } from "./auth";
+import { totalScore } from "@/shared/rules";
+import { me } from "@/worker/auth";
 import {
 	cryptoRng,
 	newRoom,
@@ -8,7 +8,7 @@ import {
 	type Room,
 	type ServerMessage,
 	transition,
-} from "./room";
+} from "@/worker/room";
 
 interface Attachment {
 	playerId?: string;
@@ -99,23 +99,22 @@ export class GameRoom extends DurableObject<Env> {
 		await this.ctx.storage.put("owners", owners);
 	}
 
-	// Anonymous players are skipped. Re-inserting the same room is a no-op.
+	// Every multiplayer player gets a row. Anonymous players have a NULL user_id.
 	private async recordResults(room: Room) {
 		const owners =
 			(await this.ctx.storage.get<Record<string, string>>("owners")) ?? {};
 		const { DB } = this.env;
-		const inserts = room.players
-			.filter((p) => owners[p.id])
-			.map((p) =>
-				DB.prepare(
-					"INSERT OR IGNORE INTO game_results (game_id, user_id, game_type, score, board) VALUES (?, ?, 'multiplayer', ?, ?)",
-				).bind(
-					room.code,
-					owners[p.id],
-					totalScore(p.values),
-					JSON.stringify(p.values),
-				),
-			);
+		const inserts = room.players.map((p) =>
+			DB.prepare(
+				"INSERT OR IGNORE INTO game_results (id, game_id, user_id, game_type, score, board) VALUES (?, ?, ?, 'multiplayer', ?, ?)",
+			).bind(
+				crypto.randomUUID(),
+				room.code,
+				owners[p.id] ?? null,
+				totalScore(p.values),
+				JSON.stringify(p.values),
+			),
+		);
 		if (inserts.length) await DB.batch(inserts);
 	}
 

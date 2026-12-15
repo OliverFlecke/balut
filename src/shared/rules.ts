@@ -1,12 +1,12 @@
-import { Category } from "../Category";
-import { enumStrings } from "../utils/enums";
+import { Category } from "@/Category";
 import {
 	type BalutValues,
 	type Roll,
 	type RowState,
 	sumNumbers,
 	type Value,
-} from "./game";
+} from "@/shared/game";
+import { enumStrings } from "@/utils/enums";
 
 export function categoryPoints(category: Category, values: RowState): number {
 	switch (category) {

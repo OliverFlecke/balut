@@ -1,8 +1,8 @@
 import handler from "vinext/server/app-router-entry";
-import { CORS, connectGame, createGame } from "./api";
-import { callback, login, logout } from "./auth";
+import { CORS, connectGame, createGame } from "@/worker/api";
+import { callback, login, logout } from "@/worker/auth";
 
-export { GameRoom } from "./GameRoom";
+export { GameRoom } from "@/worker/GameRoom";
 
 // Only what needs the Worker entry stays here: Durable Object routes and auth.
 // Everything else (REST under /api/) is an app route handler in src/app/api/.

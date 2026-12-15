@@ -1,5 +1,5 @@
 import type { PropsWithChildren } from "react";
-import styles from "./elements.module.css";
+import styles from "@/styles/elements.module.css";
 
 type DefaultProps = PropsWithChildren<{ className?: string }>;
 

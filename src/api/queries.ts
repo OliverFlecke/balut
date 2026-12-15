@@ -4,8 +4,8 @@ import {
 	useQuery,
 	useQueryClient,
 } from "@tanstack/react-query";
-import type { BalutValues } from "../shared/game";
-import { request, shouldRetry } from "./http";
+import { request, shouldRetry } from "@/api/http";
+import type { BalutValues } from "@/shared/game";
 
 export interface User {
 	sub: string;
@@ -91,11 +91,11 @@ export const useGame = (id: string) =>
 export const useSubmitSingle = () => {
 	const queryClient = useQueryClient();
 	return useMutation({
-		mutationFn: (values: BalutValues) =>
+		mutationFn: (input: { values: BalutValues; gameId: string }) =>
 			request<{ ok: boolean }>("/api/stats/single", {
 				method: "POST",
 				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify({ values }),
+				body: JSON.stringify(input),
 			}),
 		onSuccess: () => queryClient.invalidateQueries({ queryKey: ["stats"] }),
 	});

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ApiError, shouldRetry } from "./http";
+import { ApiError, shouldRetry } from "@/api/http";
 
 describe("shouldRetry", () => {
 	it("never retries client errors", () => {

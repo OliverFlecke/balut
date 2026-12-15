@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { PropsWithChildren } from "react";
-import ClientLayout from "./ClientLayout";
-import "./globals.css";
+import ClientLayout from "@/app/ClientLayout";
+import "@/app/globals.css";
 
 export const metadata: Metadata = {
 	title: "Balut app",

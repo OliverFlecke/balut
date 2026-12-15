@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { initBalutValues } from "./game";
-import { isFinishedBoard } from "./rules";
+import { initBalutValues } from "@/shared/game";
+import { isFinishedBoard } from "@/shared/rules";
 
 describe("isFinishedBoard", () => {
 	const full = () => {

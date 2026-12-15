@@ -1,5 +1,5 @@
 import { env } from "cloudflare:workers";
-import { getGame } from "../../../../../worker/api";
+import { getGame } from "@/worker/api";
 
 export async function GET(
 	request: Request,

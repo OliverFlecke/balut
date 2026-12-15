@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useMe } from "../api/queries";
-import styles from "./AuthButton.module.css";
+import { useMe } from "@/api/queries";
+import styles from "@/components/AuthButton.module.css";
 
 function initials(name: string): string {
 	return (

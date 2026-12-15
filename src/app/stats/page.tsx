@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
-import { ApiError } from "../../api/http";
-import { useGame, useGames } from "../../api/queries";
-import { Board } from "../../components/Board/Board";
-import { MyStats } from "../../components/MyStats";
-import { H3, H4 } from "../../styles/elements";
-import styles from "./page.module.css";
+import { ApiError } from "@/api/http";
+import { useGame, useGames } from "@/api/queries";
+import styles from "@/app/stats/page.module.css";
+import { Board } from "@/components/Board/Board";
+import { MyStats } from "@/components/MyStats";
+import { H3, H4 } from "@/styles/elements";
 
 const localDate = (sqlTime: string) =>
 	new Date(`${sqlTime.replace(" ", "T")}Z`).toLocaleString();

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { getGame } from "./api";
-import { signJwt } from "./auth";
+import { getGame } from "@/worker/api";
+import { signJwt } from "@/worker/auth";
 
 // Fake env: a session secret and a DB that returns fixed rows for any query.
 const fakeEnv = (rows: unknown[]) =>

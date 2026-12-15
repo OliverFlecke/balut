@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { API_BASE } from "../api/http";
+import { API_BASE } from "@/api/http";
 import type {
 	ClientMessage,
 	ErrorCode,
 	Room,
 	ServerMessage,
-} from "../worker/room";
+} from "@/worker/room";
 
 const SESSION_KEY = "balut.session";
 

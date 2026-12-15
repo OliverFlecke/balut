@@ -1,7 +1,7 @@
 import { Settings } from "lucide-react";
 import Link from "next/link";
+import styles from "@/components/Navigation.module.css";
 import { Li, Ul } from "@/styles/elements";
-import styles from "./Navigation.module.css";
 
 export const Navigation = () => (
 	<nav className={styles.nav}>
@@ -14,6 +14,11 @@ export const Navigation = () => (
 			<Li>
 				<Link href="/rules" className={styles.link}>
 					Rules
+				</Link>
+			</Li>
+			<Li>
+				<Link href="/stats" className={styles.link}>
+					Stats
 				</Link>
 			</Li>
 			<Li>

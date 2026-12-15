@@ -1,4 +1,6 @@
 import { DurableObject } from "cloudflare:workers";
+import { totalScore } from "@/shared/rules";
+import { me } from "@/worker/auth";
 import {
 	cryptoRng,
 	newRoom,
@@ -6,10 +8,12 @@ import {
 	type Room,
 	type ServerMessage,
 	transition,
-} from "./room";
+} from "@/worker/room";
 
 interface Attachment {
 	playerId?: string;
+	// OIDC sub of the signed-in user who opened this socket, if any.
+	userId?: string;
 }
 
 // One instance per join code. Cloudflare runs one live copy at a time and
@@ -32,6 +36,9 @@ export class GameRoom extends DurableObject<Env> {
 
 		const [client, server] = Object.values(new WebSocketPair());
 		this.ctx.acceptWebSocket(server);
+		server.serializeAttachment({
+			userId: (await me(request, this.env))?.sub,
+		} satisfies Attachment);
 		return new Response(null, { status: 101, webSocket: client });
 	}
 
@@ -64,17 +71,51 @@ export class GameRoom extends DurableObject<Env> {
 		if (msg.type === "join") {
 			ws.serializeAttachment({
 				playerId: result.playerId,
+				userId: attachment?.userId,
 			} satisfies Attachment);
+			if (attachment?.userId) {
+				await this.setOwner(result.playerId as string, attachment.userId);
+			}
 			this.send(ws, { type: "joined", playerId: result.playerId as string });
 		}
 		await this.save(result.room);
 		this.broadcast(result.room);
+		if (result.room.status === "finished" && room.status !== "finished") {
+			await this.recordResults(result.room);
+		}
 	}
 
 	webSocketClose(ws: WebSocket, code: number, reason: string) {
 		// Required by the hibernation API. Reply so the close handshake finishes.
 		// 1005 and 1006 mean the client sent no close frame, and they can't be sent back.
 		if (code !== 1005 && code !== 1006) ws.close(code, reason);
+	}
+
+	// Owners live apart from Room, which is broadcast to every player.
+	private async setOwner(playerId: string, userId: string) {
+		const owners =
+			(await this.ctx.storage.get<Record<string, string>>("owners")) ?? {};
+		owners[playerId] ??= userId;
+		await this.ctx.storage.put("owners", owners);
+	}
+
+	// Every multiplayer player gets a row. Anonymous players have a NULL user_id.
+	private async recordResults(room: Room) {
+		const owners =
+			(await this.ctx.storage.get<Record<string, string>>("owners")) ?? {};
+		const { DB } = this.env;
+		const inserts = room.players.map((p) =>
+			DB.prepare(
+				"INSERT OR IGNORE INTO game_results (id, game_id, user_id, game_type, score, board) VALUES (?, ?, ?, 'multiplayer', ?, ?)",
+			).bind(
+				crypto.randomUUID(),
+				room.code,
+				owners[p.id] ?? null,
+				totalScore(p.values),
+				JSON.stringify(p.values),
+			),
+		);
+		if (inserts.length) await DB.batch(inserts);
 	}
 
 	private async load(): Promise<Room | undefined> {

@@ -1,9 +1,7 @@
-import styles from "./elements.module.css";
+import type { PropsWithChildren } from "react";
+import styles from "@/styles/elements.module.css";
 
-interface DefaultProps {
-	children?: React.ReactNode;
-	className?: string;
-}
+type DefaultProps = PropsWithChildren<{ className?: string }>;
 
 type ButtonVariant = "primary" | "disabled";
 

@@ -1,0 +1,48 @@
+.section {
+	display: flex;
+	flex-direction: column;
+	gap: calc(var(--spacing) * 3);
+	margin-block: calc(var(--spacing) * 6);
+}
+
+.title {
+	font-size: var(--text-lg);
+	font-weight: 600;
+	color: var(--color-gray-700);
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: calc(var(--spacing) * 3);
+}
+
+/* Dark cards on both themes, matching the board's dark cells in dark mode. */
+.card {
+	display: flex;
+	flex-direction: column;
+	gap: var(--spacing);
+	padding: calc(var(--spacing) * 4);
+	border-radius: var(--radius);
+	background-color: var(--color-gray-900);
+	color: var(--color-gray-200);
+}
+
+@media (prefers-color-scheme: dark) {
+	.card {
+		background-color: var(--color-gray-700);
+	}
+}
+
+.label {
+	font-size: 0.875rem;
+	color: var(--color-gray-400);
+}
+
+.value {
+	font-size: var(--text-2xl);
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}

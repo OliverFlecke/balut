@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { createGame, saveSession } from "@/multiplayer/client";
+import { useCreateGame } from "@/api/queries";
+import styles from "@/app/multiplayer/page.module.css";
+import { saveSession } from "@/multiplayer/client";
 import { Button, Form, H3, Input } from "@/styles/elements";
-import styles from "./page.module.css";
 
 export default function MultiplayerPage() {
 	const router = useRouter();
@@ -13,6 +14,7 @@ export default function MultiplayerPage() {
 	const [code, setCode] = useState("");
 	const [error, setError] = useState<string | null>(null);
 	const [busy, setBusy] = useState(false);
+	const createGame = useCreateGame();
 
 	const create = async (e: React.FormEvent<HTMLFormElement>) => {
 		e.preventDefault();
@@ -20,7 +22,7 @@ export default function MultiplayerPage() {
 		if (!trimmed) return;
 		setBusy(true);
 		try {
-			const newCode = await createGame();
+			const newCode = await createGame.mutateAsync();
 			saveSession({ code: newCode, name: trimmed });
 			router.push(`/game?code=${newCode}`);
 		} catch {

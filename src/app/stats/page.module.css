@@ -1,0 +1,39 @@
+.page {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	max-width: var(--container-md);
+	margin-inline: auto;
+}
+
+.table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.table th,
+.table td {
+	padding-block: calc(var(--spacing) * 2);
+	text-align: left;
+}
+
+.pager {
+	display: flex;
+	justify-content: space-between;
+	margin-block: calc(var(--spacing) * 4);
+}
+
+.message {
+	text-align: center;
+}
+
+.back {
+	align-self: flex-start;
+	margin-bottom: calc(var(--spacing) * 4);
+	color: var(--color-gray-500);
+	text-decoration-line: none;
+}
+
+.game {
+	margin-block: calc(var(--spacing) * 6);
+}

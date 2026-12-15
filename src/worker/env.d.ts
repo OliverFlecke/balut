@@ -5,5 +5,7 @@ declare namespace Cloudflare {
 		OIDC_CLIENT_ID: string;
 		// Signs the session and PKCE cookies. Rotating it logs everyone out.
 		SESSION_SECRET: string;
+		// Finished multiplayer games per signed-in player.
+		DB: D1Database;
 	}
 }

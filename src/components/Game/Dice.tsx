@@ -3,19 +3,24 @@ import { Dice1, Dice2, Dice3, Dice4, Dice5, Dice6 } from "lucide-react";
 const FACES = [Dice1, Dice2, Dice3, Dice4, Dice5, Dice6];
 
 interface DiceProps {
-	dice?: number; // undefined before the first roll: a grey placeholder keeps the row's height
+	dice?: number; // undefined only before the first roll of a multiplayer turn: a grey placeholder
 	locked: boolean;
+	idle?: boolean; // a random face shown before any roll, not yet rolled, so not clickable
 	index: number;
 	toggleLock: (index: number) => void;
 }
 
-export const Dice = ({ dice, locked, index, toggleLock }: DiceProps) => {
-	if (dice === undefined) return <Dice1 size={60} color="gray" />;
-	const Face = FACES[dice - 1];
+// Lucide draws outlines. Setting `fill` fills the die body, and the pips stay visible.
+export const Dice = ({ dice, locked, idle, index, toggleLock }: DiceProps) => {
+	const Face = FACES[(dice ?? 1) - 1];
+	if (dice === undefined || idle) {
+		return <Face size={60} fill="gray" color="white" />;
+	}
 	return (
 		<Face
 			size={60}
-			color={locked ? "red" : "white"}
+			fill={locked ? "red" : "white"}
+			color={locked ? "white" : "black"}
 			onClick={() => toggleLock(index)}
 		/>
 	);

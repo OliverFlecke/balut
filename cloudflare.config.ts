@@ -19,10 +19,8 @@ export default defineConfig(({ isPreview }) => ({
 		env: {
 			ASSETS: bindings.assets(),
 			// Game results for signed-in players. Schema in migrations/.
-			// Previews get their own database so test games never reach production stats.
-			DB: bindings.d1({
-				name: isPreview ? "balut-stats-preview" : "balut-stats",
-			}),
+			// Previews have no database, so test games never reach production stats.
+			DB: isPreview ? false : bindings.d1({ name: "balut-stats" }),
 			// Public Auth0 client ID, not a secret.
 			OIDC_CLIENT_ID: bindings.text("OobMYnTemXesL7emahsdqYoZ4ZLgk5vD"),
 			// Value set with `cf workers secrets update`, declared here so local dev gets it from .dev.vars.

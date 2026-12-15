@@ -1,4 +1,4 @@
-import { Category } from "../../../Category";
+import { Category } from "@/Category";
 import {
 	type BalutValues,
 	initBalutValues,
@@ -7,9 +7,9 @@ import {
 	type RowState,
 	resetLocked,
 	type Value,
-} from "../../../shared/game";
+} from "@/shared/game";
 
-export * from "../../../shared/game";
+export * from "@/shared/game";
 
 export interface GameState {
 	roll?: Roll;

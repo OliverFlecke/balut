@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Category } from "../../../Category";
+import { Category } from "@/Category";
 import {
 	derive,
 	type GameEvent,

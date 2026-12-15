@@ -1,12 +1,12 @@
 import { useMemo } from "react";
-import { type Category, categoryToString } from "../../Category";
-import {
-	calculateSuggestion,
-	categoryPoints,
-	sumValues,
-} from "../../shared/rules";
-import { Td, Th, Tr } from "../../styles/table";
-import type { Roll, RowState, WriteValue } from "../Game/state/GameState";
+import { type Category, categoryToString } from "@/Category";
+import type {
+	Roll,
+	RowState,
+	WriteValue,
+} from "@/components/Game/state/GameState";
+import { calculateSuggestion, categoryPoints, sumValues } from "@/shared/rules";
+import { Td, Th, Tr } from "@/styles/table";
 import { Cell } from "./Cell";
 
 const CELL_KEYS = ["cell-0", "cell-1", "cell-2", "cell-3"];

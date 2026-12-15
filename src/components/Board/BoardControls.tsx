@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { Button } from "../../styles/elements";
+import { Button } from "@/styles/elements";
 import styles from "./BoardControls.module.css";
 
 interface BoardControlsProps {

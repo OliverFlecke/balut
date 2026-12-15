@@ -36,10 +36,6 @@ jobs:
         with:
           install_args: pnpm node
       - run: pnpm install --frozen-lockfile
-      # Previews use their own database. Migrate it before the preview deploys.
-      - run: scripts/migrate-d1.sh balut-stats-preview
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       - run: >-
           pnpm exec cf previews deploy --preview-name "$PREVIEW_NAME"
           > preview.json

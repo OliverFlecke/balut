@@ -1,4 +1,4 @@
-import { Category } from "../Category";
+import { Category } from "@/Category";
 import { type Roll, type RowState, sumNumbers, type Value } from "./game";
 
 export function categoryPoints(category: Category, values: RowState): number {

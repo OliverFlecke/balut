@@ -6,8 +6,8 @@ import {
 	type Settings as SettingsValues,
 	setSetting,
 	useSettings,
-} from "../shared/settings";
-import { H3 } from "../styles/elements";
+} from "@/shared/settings";
+import { H3 } from "@/styles/elements";
 import styles from "./Settings.module.css";
 
 const OPTIONS: [keyof SettingsValues, string][] = [

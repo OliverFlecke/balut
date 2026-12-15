@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { createGame, saveSession } from "../../multiplayer/client";
-import { Button, Form, H3, Input } from "../../styles/elements";
+import { createGame, saveSession } from "@/multiplayer/client";
+import { Button, Form, H3, Input } from "@/styles/elements";
 import styles from "./page.module.css";
 
 export default function MultiplayerPage() {

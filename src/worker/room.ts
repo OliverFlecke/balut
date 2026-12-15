@@ -1,4 +1,4 @@
-import { Category } from "../Category";
+import { Category } from "@/Category";
 import {
 	type BalutValues,
 	doRoll,
@@ -9,8 +9,8 @@ import {
 	type RowState,
 	resetLocked,
 	type Value,
-} from "../shared/game";
-import { calculateSuggestion } from "../shared/rules";
+} from "@/shared/game";
+import { calculateSuggestion } from "@/shared/rules";
 
 export const MIN_PLAYERS = 2;
 export const MAX_PLAYERS = 8;
@@ -73,8 +73,7 @@ export interface Deps {
 }
 
 export type Result =
-	| { ok: true; room: Room; playerId?: string }
-	| { ok: false; error: ErrorCode };
+	{ ok: true; room: Room; playerId?: string } | { ok: false; error: ErrorCode };
 
 export const cryptoRng: Rng = () =>
 	crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;

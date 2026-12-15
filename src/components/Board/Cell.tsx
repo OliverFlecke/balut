@@ -1,7 +1,7 @@
 import { useCallback } from "react";
-import type { Category } from "../../Category";
-import { Td } from "../../styles/table";
-import type { Value, WriteValue } from "../Game/state/GameState";
+import type { Category } from "@/Category";
+import type { Value, WriteValue } from "@/components/Game/state/GameState";
+import { Td } from "@/styles/table";
 import styles from "./Cell.module.css";
 
 interface CellProps {

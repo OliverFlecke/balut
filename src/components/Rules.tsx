@@ -1,5 +1,5 @@
-import { Category, categoryToString } from "../Category";
-import { H3, H4, Li, Ul } from "../styles/elements";
+import { Category, categoryToString } from "@/Category";
+import { H3, H4, Li, Ul } from "@/styles/elements";
 import styles from "./Rules.module.css";
 
 const points = [

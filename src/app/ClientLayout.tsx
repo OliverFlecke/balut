@@ -1,7 +1,7 @@
 "use client";
 
-import { AuthButton } from "../components/AuthButton";
-import { Navigation } from "../components/Navigation";
+import { AuthButton } from "@/components/AuthButton";
+import { Navigation } from "@/components/Navigation";
 import styles from "./ClientLayout.module.css";
 
 export default function ClientLayout({

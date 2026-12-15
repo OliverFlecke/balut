@@ -1,0 +1,15 @@
+/* Undo and redo sit either side of Roll. Both icon buttons have the same fixed
+   width, so Roll stays centred whether they are lit or grey. */
+.actions {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: calc(var(--spacing) * 2);
+	margin-block: calc(var(--spacing) * 2);
+}
+
+.icon {
+	width: 3.5rem;
+	display: flex;
+	justify-content: center;
+}

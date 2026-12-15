@@ -1,9 +1,11 @@
 import { useEffect, useReducer, useState } from "react";
+import { FaRedo, FaUndo } from "react-icons/fa";
 import type { Category } from "../../Category";
 import { Button } from "../../styles/elements";
 import { Board } from "../Board/Board";
 import { BoardControls } from "../Board/BoardControls";
 import { Dice } from "./Dice";
+import styles from "./Game.module.css";
 
 const DICE_KEYS = ["dice-0", "dice-1", "dice-2", "dice-3", "dice-4"];
 
@@ -62,8 +64,8 @@ export const Game = ({ onTurnFinished }: GameProps) => {
 	};
 
 	const cannotRoll = state.rollNumber === 3 || spinning;
-	const canUndo = history.events.some((e) => e.type === "filled");
-	const canRedo = history.undone.length > 0;
+	const canUndo = !spinning && history.events.some((e) => e.type === "filled");
+	const canRedo = !spinning && history.undone.length > 0;
 	const shown = spinning ? spinFrame : state.roll;
 
 	return (
@@ -74,28 +76,6 @@ export const Game = ({ onTurnFinished }: GameProps) => {
 				// Scoring during a spin would store a value against the previous roll.
 				writeValue={spinning ? undefined : writeValue}
 			/>
-			{(canUndo || canRedo) && (
-				<div className="button-row">
-					{canUndo && (
-						<Button
-							variant={spinning ? "disabled" : "primary"}
-							disabled={spinning}
-							onClick={() => dispatch({ type: "undo" })}
-						>
-							Undo
-						</Button>
-					)}
-					{canRedo && (
-						<Button
-							variant={spinning ? "disabled" : "primary"}
-							disabled={spinning}
-							onClick={() => dispatch({ type: "redo" })}
-						>
-							Redo
-						</Button>
-					)}
-				</div>
-			)}
 			<h3>
 				{state.rollNumber === 0
 					? "Roll your dice!"
@@ -113,13 +93,33 @@ export const Game = ({ onTurnFinished }: GameProps) => {
 				))}
 			</div>
 
-			<div className="button-row">
+			<div className={styles.actions}>
+				<Button
+					className={styles.icon}
+					aria-label="Undo"
+					title="Undo"
+					variant={canUndo ? "primary" : "disabled"}
+					disabled={!canUndo}
+					onClick={() => dispatch({ type: "undo" })}
+				>
+					<FaUndo />
+				</Button>
 				<Button
 					variant={cannotRoll ? "disabled" : "primary"}
 					onClick={executeRoll}
 					disabled={cannotRoll}
 				>
 					Roll
+				</Button>
+				<Button
+					className={styles.icon}
+					aria-label="Redo"
+					title="Redo"
+					variant={canRedo ? "primary" : "disabled"}
+					disabled={!canRedo}
+					onClick={() => dispatch({ type: "redo" })}
+				>
+					<FaRedo />
 				</Button>
 			</div>
 

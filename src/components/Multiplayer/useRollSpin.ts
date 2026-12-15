@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useState } from "react";
-import { playDiceRattle } from "../../shared/diceSound";
-import { doRoll, type Roll } from "../../shared/game";
-import type { Room } from "../../worker/room";
+import { playDiceRattle } from "@/shared/diceSound";
+import { doRoll, type Roll } from "@/shared/game";
+import type { Room } from "@/worker/room";
 
 // Same timing as the single-player roll.
 const SPIN_MS = 1000;

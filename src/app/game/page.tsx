@@ -3,13 +3,9 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
-import { RoomView } from "../../components/Multiplayer/RoomView";
-import {
-	loadSession,
-	type Session,
-	saveSession,
-} from "../../multiplayer/client";
-import { Button, Form, H3, Input } from "../../styles/elements";
+import { RoomView } from "@/components/Multiplayer/RoomView";
+import { loadSession, type Session, saveSession } from "@/multiplayer/client";
+import { Button, Form, H3, Input } from "@/styles/elements";
 
 export default function GamePage() {
 	return (

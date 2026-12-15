@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Li, Ul } from "../styles/elements";
+import { Li, Ul } from "@/styles/elements";
 import styles from "./Navigation.module.css";
 
 export const Navigation = () => (

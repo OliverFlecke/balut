@@ -1,5 +1,5 @@
 import { type APIRequestContext, expect, test } from "@playwright/test";
-import type { ServerMessage } from "../src/worker/room";
+import type { ServerMessage } from "@/worker/room";
 
 // The WebSocket API is checked directly, without a browser.
 const WS = "ws://127.0.0.1:8787";

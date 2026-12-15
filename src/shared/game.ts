@@ -1,5 +1,5 @@
-import { Category } from "../Category";
-import { enumStrings } from "../utils/enums";
+import { Category } from "@/Category";
+import { enumStrings } from "@/utils/enums";
 
 export type Roll = [number, number, number, number, number];
 export type RollLock = [boolean, boolean, boolean, boolean, boolean];

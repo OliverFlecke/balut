@@ -1,13 +1,13 @@
-import { Category } from "../../Category";
+import { Category } from "@/Category";
 import {
 	type BalutValues,
 	type Roll,
 	sumNumbers,
 	type WriteValue,
-} from "../../shared/game";
-import { categoryPoints, extraPointScore, sumValues } from "../../shared/rules";
-import { Table } from "../../styles/table";
-import { enumValues } from "../../utils/enums";
+} from "@/shared/game";
+import { categoryPoints, extraPointScore, sumValues } from "@/shared/rules";
+import { Table } from "@/styles/table";
+import { enumValues } from "@/utils/enums";
 import { FinalScore } from "./FinalScore";
 import { FooterRow } from "./FooterRow";
 import { HeaderRow } from "./HeaderRow";

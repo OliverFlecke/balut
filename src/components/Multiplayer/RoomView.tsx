@@ -1,15 +1,11 @@
 import Link from "next/link";
 import { useCallback, useEffect } from "react";
-import {
-	type ClientError,
-	type Session,
-	useRoom,
-} from "../../multiplayer/client";
-import type { WriteValue } from "../../shared/game";
-import { Button, H3 } from "../../styles/elements";
-import type { Player, Room } from "../../worker/room";
-import { Board } from "../Board/Board";
-import { Dice } from "../Game/Dice";
+import { Board } from "@/components/Board/Board";
+import { Dice } from "@/components/Game/Dice";
+import { type ClientError, type Session, useRoom } from "@/multiplayer/client";
+import type { WriteValue } from "@/shared/game";
+import { Button, H3 } from "@/styles/elements";
+import type { Player, Room } from "@/worker/room";
 import styles from "./RoomView.module.css";
 import { useRollSpin } from "./useRollSpin";
 

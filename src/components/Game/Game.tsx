@@ -1,16 +1,16 @@
 import { Dices, Redo2, Undo2 } from "lucide-react";
 import { useEffect, useReducer, useState, useSyncExternalStore } from "react";
-import type { Category } from "../../Category";
-import { Button } from "../../styles/elements";
-import { Board } from "../Board/Board";
-import { BoardControls } from "../Board/BoardControls";
+import type { Category } from "@/Category";
+import { Board } from "@/components/Board/Board";
+import { BoardControls } from "@/components/Board/BoardControls";
+import { Button } from "@/styles/elements";
 import { Dice } from "./Dice";
 import styles from "./Game.module.css";
 
 const DICE_KEYS = ["dice-0", "dice-1", "dice-2", "dice-3", "dice-4"];
 
-import { playDiceRattle } from "../../shared/diceSound";
-import { doRoll, type Roll, resetLocked } from "../../shared/game";
+import { playDiceRattle } from "@/shared/diceSound";
+import { doRoll, type Roll, resetLocked } from "@/shared/game";
 import {
 	type BalutValues,
 	derive,

@@ -4,7 +4,7 @@ import type {
 	ErrorCode,
 	Room,
 	ServerMessage,
-} from "../worker/room";
+} from "@/worker/room";
 
 // Empty in production (same origin). Set to e.g. http://localhost:3000 for `cf dev`.
 const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "";

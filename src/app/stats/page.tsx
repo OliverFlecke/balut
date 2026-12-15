@@ -39,7 +39,7 @@ function StatsRoute() {
 
 function SignedOut() {
 	return (
-		<p>
+		<p className={styles.message}>
 			<Link href="/auth/login" prefetch={false}>
 				Log in
 			</Link>{" "}
@@ -50,7 +50,7 @@ function SignedOut() {
 
 function LoadError({ onRetry }: { onRetry: () => void }) {
 	return (
-		<div>
+		<div className={styles.message}>
 			<p>Couldn't load your games.</p>
 			<Button onClick={onRetry}>Try again</Button>
 		</div>
@@ -68,7 +68,7 @@ function GameListView({ page }: { page: number }) {
 		<>
 			<H3>Your games</H3>
 			{data.games.length === 0 ? (
-				<p>
+				<p className={styles.message}>
 					No finished games yet. Finish a game while signed in and it will
 					appear here. <Link href="/">Play a game</Link>
 				</p>
@@ -130,7 +130,8 @@ function Pager({ page, lastPage }: { page: number; lastPage: number }) {
 function GameView({ id }: { id: string }) {
 	const { data, error, refetch } = useGame(id);
 	if (isStatus(error, 401)) return <SignedOut />;
-	if (isStatus(error, 404)) return <p>Game not found.</p>;
+	if (isStatus(error, 404))
+		return <p className={styles.message}>Game not found.</p>;
 	if (error) return <LoadError onRetry={refetch} />;
 	if (!data) return null;
 

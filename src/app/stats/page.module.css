@@ -23,6 +23,10 @@
 	margin-block: calc(var(--spacing) * 4);
 }
 
+.message {
+	text-align: center;
+}
+
 .back {
 	align-self: flex-start;
 	margin-bottom: calc(var(--spacing) * 4);

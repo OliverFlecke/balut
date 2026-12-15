@@ -11,6 +11,7 @@ const DICE_KEYS = ["dice-0", "dice-1", "dice-2", "dice-3", "dice-4"];
 
 import { playDiceRattle } from "@/shared/diceSound";
 import { doRoll, type Roll, resetLocked } from "@/shared/game";
+import { motionAllowed, useSettings } from "@/shared/settings";
 import {
 	type BalutValues,
 	derive,
@@ -35,6 +36,9 @@ export const Game = ({ onTurnFinished }: GameProps) => {
 		initialHistory,
 	);
 	const state = derive(history.events);
+	const settings = useSettings();
+	const motion = settings.motion && motionAllowed();
+	const sound = settings.sound;
 	// Random frames shown while the dice spin. The real result is stored in the log.
 	const [spinFrame, setSpinFrame] = useState<Roll>();
 	const [spinning, setSpinning] = useState(false);
@@ -49,18 +53,28 @@ export const Game = ({ onTurnFinished }: GameProps) => {
 
 	const executeRoll = () => {
 		const dice = doRoll(state.locked, state.roll);
+		const land = () =>
+			dispatch({ type: "event", event: { type: "rolled", dice } });
+		if (!motion) {
+			// No spin to wait for: show the result and leave the buttons free while the sound plays.
+			land();
+			const stopRattle = sound ? playDiceRattle() : undefined;
+			setTimeout(() => stopRattle?.(), 1000);
+			return;
+		}
 		setSpinning(true);
-		const interval = setInterval(() => {
-			setSpinFrame(doRoll(state.locked, state.roll));
-		}, 50);
-		const stopRattle = playDiceRattle();
+		const interval = setInterval(
+			() => setSpinFrame(doRoll(state.locked, state.roll)),
+			50,
+		);
+		const stopRattle = sound ? playDiceRattle() : () => {};
 
 		setTimeout(() => {
 			clearInterval(interval);
 			stopRattle();
 			setSpinFrame(undefined);
 			setSpinning(false);
-			dispatch({ type: "event", event: { type: "rolled", dice } });
+			land();
 		}, 1000);
 	};
 	const toggleLock = (index: number) => {

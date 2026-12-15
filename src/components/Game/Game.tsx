@@ -1,73 +1,94 @@
-import { useCallback, useEffect, useReducer, useState } from "react";
+import { Dices, Redo2, Undo2 } from "lucide-react";
+import { useEffect, useReducer, useState, useSyncExternalStore } from "react";
 import type { Category } from "../../Category";
 import { Button } from "../../styles/elements";
 import { Board } from "../Board/Board";
 import { BoardControls } from "../Board/BoardControls";
 import { Dice } from "./Dice";
+import styles from "./Game.module.css";
 
 const DICE_KEYS = ["dice-0", "dice-1", "dice-2", "dice-3", "dice-4"];
 
 import { playDiceRattle } from "../../shared/diceSound";
-import { doRoll } from "../../shared/game";
-import { ClearBoard } from "./state/actions/ClearBoard";
-import { ResetRollAction } from "./state/actions/ResetRollAction";
-import { RollAction } from "./state/actions/RollAction";
-import { StoreValue } from "./state/actions/StoreValue";
-import { ToggleDiceAction } from "./state/actions/ToggleDiceAction";
+import { doRoll, type Roll, resetLocked } from "../../shared/game";
 import {
 	type BalutValues,
-	gameReducer,
-	initialGameState,
+	derive,
+	type GameEvent,
+	historyReducer,
+	initialHistory,
+	saveHistory,
 	type Value,
 } from "./state/GameState";
+
+// False on the server and during hydration. Random dice would not match the server HTML.
+const noSubscribe = () => () => {};
 
 interface GameProps {
 	onTurnFinished?: (values: BalutValues) => void;
 }
 
 export const Game = ({ onTurnFinished }: GameProps) => {
-	const [state, dispatch] = useReducer(gameReducer, initialGameState());
-	const [roll, setRoll] = useState(state.roll);
-	useEffect(() => setRoll(state.roll), [state.roll]);
+	const [history, dispatch] = useReducer(
+		historyReducer,
+		undefined,
+		initialHistory,
+	);
+	const state = derive(history.events);
+	// Random frames shown while the dice spin. The real result is stored in the log.
+	const [spinFrame, setSpinFrame] = useState<Roll>();
+	const [spinning, setSpinning] = useState(false);
+	// Random faces shown before the first roll of a turn. Not stored, so they are re-rolled after each fill.
+	const [idleDice, setIdleDice] = useState<Roll>(() => doRoll(resetLocked()));
+	const mounted = useSyncExternalStore(
+		noSubscribe,
+		() => true,
+		() => false,
+	);
+	useEffect(() => saveHistory(history), [history]);
 
-	const executeRoll = useCallback(() => {
+	const executeRoll = () => {
+		const dice = doRoll(state.locked, state.roll);
+		setSpinning(true);
 		const interval = setInterval(() => {
-			setRoll(doRoll(state.locked, state.roll));
+			setSpinFrame(doRoll(state.locked, state.roll));
 		}, 50);
 		const stopRattle = playDiceRattle();
 
 		setTimeout(() => {
 			clearInterval(interval);
 			stopRattle();
-			dispatch(new RollAction());
+			setSpinFrame(undefined);
+			setSpinning(false);
+			dispatch({ type: "event", event: { type: "rolled", dice } });
 		}, 1000);
-	}, [state]);
-	const toggleLock = useCallback(
-		(index: number) => dispatch(new ToggleDiceAction(index)),
-		[],
-	);
-	const newRoll = useCallback(() => {
-		dispatch(new ResetRollAction());
-	}, []);
-	const writeValue = useCallback(
-		(category: Category, index: number, value: Value) => {
-			const action = new StoreValue(category, index, value);
-			dispatch(action);
-			newRoll();
-			if (onTurnFinished) {
-				onTurnFinished(action.reduce(state).values);
-			}
-		},
-		[newRoll, state, onTurnFinished],
-	);
-	const clearBoard = useCallback(() => {
-		dispatch(new ClearBoard());
-		dispatch(new ResetRollAction());
-	}, []);
+	};
+	const toggleLock = (index: number) => {
+		if (!spinning)
+			dispatch({ type: "event", event: { type: "toggled", index } });
+	};
+	const writeValue = (category: Category, index: number, value: Value) => {
+		const event: GameEvent = { type: "filled", category, index, value };
+		dispatch({ type: "event", event });
+		setIdleDice(doRoll(resetLocked()));
+		onTurnFinished?.(derive([...history.events, event]).values);
+	};
+
+	const cannotRoll = state.rollNumber === 3 || spinning;
+	const canUndo = !spinning && history.events.some((e) => e.type === "filled");
+	const canRedo = !spinning && history.undone.length > 0;
+	const shown =
+		(spinning ? spinFrame : state.roll) ?? (mounted ? idleDice : undefined);
+	const idle = spinning ? !spinFrame : !state.roll;
 
 	return (
 		<div className="center-column">
-			<Board roll={state.roll} values={state.values} writeValue={writeValue} />
+			<Board
+				roll={state.roll}
+				values={state.values}
+				// Scoring during a spin would store a value against the previous roll.
+				writeValue={spinning ? undefined : writeValue}
+			/>
 			<h3>
 				{state.rollNumber === 0
 					? "Roll your dice!"
@@ -77,7 +98,8 @@ export const Game = ({ onTurnFinished }: GameProps) => {
 				{DICE_KEYS.map((key, i) => (
 					<Dice
 						key={key}
-						dice={roll?.[i]}
+						dice={shown?.[i]}
+						idle={idle}
 						index={i}
 						toggleLock={toggleLock}
 						locked={state.locked[i]}
@@ -85,17 +107,45 @@ export const Game = ({ onTurnFinished }: GameProps) => {
 				))}
 			</div>
 
-			<div className="button-row">
+			<div className={styles.actions}>
 				<Button
-					variant={state.rollNumber === 3 ? "disabled" : "primary"}
-					onClick={executeRoll}
-					disabled={state.rollNumber === 3}
+					className={styles.action}
+					aria-label="Undo"
+					title="Undo"
+					variant={canUndo ? "primary" : "disabled"}
+					disabled={!canUndo}
+					onClick={() => dispatch({ type: "undo" })}
 				>
-					Roll
+					<Undo2 size={24} />
+				</Button>
+				<Button
+					className={styles.action}
+					aria-label="Roll"
+					title="Roll"
+					variant={cannotRoll ? "disabled" : "primary"}
+					onClick={executeRoll}
+					disabled={cannotRoll}
+				>
+					<Dices size={24} />
+				</Button>
+				<Button
+					className={styles.action}
+					aria-label="Redo"
+					title="Redo"
+					variant={canRedo ? "primary" : "disabled"}
+					disabled={!canRedo}
+					onClick={() => dispatch({ type: "redo" })}
+				>
+					<Redo2 size={24} />
 				</Button>
 			</div>
 
-			<BoardControls clearBoard={clearBoard} />
+			<BoardControls
+				clearBoard={() => {
+					dispatch({ type: "reset" });
+					setIdleDice(doRoll(resetLocked()));
+				}}
+			/>
 		</div>
 	);
 };

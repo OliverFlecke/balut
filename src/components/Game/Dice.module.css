@@ -1,0 +1,4 @@
+/* Drop the die's outline so only the fill shows. The pips are separate strokes and keep their colour. */
+.die rect {
+	stroke: none;
+}

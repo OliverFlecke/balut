@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { initBalutValues, resetLocked } from "../src/shared/game";
 
 const signedIn = async (page: Page) => {
 	await page.route("**/api/me", (route) =>
@@ -61,12 +62,23 @@ test("a failed list request shows an error, and Try again loads the list", async
 	await expect(page.getByText("No finished games yet.")).toBeVisible();
 });
 
-// Each turn rolls until a suggestion appears, then scores it. A board is 52 turns.
+// Seeds a board with one empty cell, so a single turn finishes it.
+const almostFinished = () => {
+	const values = initBalutValues();
+	const keys = Object.keys(values);
+	for (const key of keys) values[key] = [0, 0, 0, 0];
+	values[keys[keys.length - 1]] = [null, 0, 0, 0];
+	return JSON.stringify({ rollNumber: 0, locked: resetLocked(), values });
+};
+
 test("finishing a single-player game saves it, and a failed save can be retried", async ({
 	page,
 }) => {
-	test.setTimeout(180_000);
 	await signedIn(page);
+	await page.addInitScript(
+		(state) => localStorage.setItem("gameState", state),
+		almostFinished(),
+	);
 	const bodies: string[] = [];
 	await page.route("**/api/stats/single", (route) => {
 		bodies.push(route.request().postData() ?? "");
@@ -80,18 +92,11 @@ test("finishing a single-player game saves it, and a failed save can be retried"
 	const roll = page.getByRole("button", { name: "Roll", exact: true });
 	const suggestions = page.locator('table tbody td[variant="suggestion"]');
 
-	// Stop at the first failed save, so the error toast shows up.
-	for (let turn = 0; turn < 60 && bodies.length === 0; turn++) {
-		for (let attempt = 0; attempt < 3; attempt++) {
-			if ((await suggestions.count()) > 0) break;
-			await roll.click();
-			await expect(page.getByText(/Roll #/)).toBeVisible();
-			await expect(roll).toBeEnabled({ timeout: 5000 });
-		}
-		await suggestions.first().click();
-		await page.waitForTimeout(500);
-	}
-	expect(bodies.length).toBeGreaterThan(0);
+	// One roll gives suggestions for the empty cell, and scoring it finishes the board.
+	await roll.click();
+	await expect(roll).toBeEnabled({ timeout: 5000 });
+	await suggestions.first().click();
+	await expect.poll(() => bodies.length).toBe(1);
 
 	await expect(page.getByText("Couldn't save your game")).toBeVisible();
 	await page.getByRole("button", { name: "Retry" }).click();

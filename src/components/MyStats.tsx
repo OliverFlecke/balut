@@ -13,7 +13,7 @@ export const MyStats = () => {
 	return (
 		<>
 			<SummaryBlock title="Multiplayer" s={stats.multiplayer} showWins />
-			<SummaryBlock title="Single player (self-reported)" s={stats.single} />
+			<SummaryBlock title="Single player" s={stats.single} />
 		</>
 	);
 };

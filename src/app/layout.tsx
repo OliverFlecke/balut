@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { PropsWithChildren } from "react";
 import ClientLayout from "./ClientLayout";
 import "./globals.css";
 
@@ -9,11 +10,7 @@ export const metadata: Metadata = {
 	manifest: "/manifest.json",
 };
 
-export default function RootLayout({
-	children,
-}: {
-	children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: PropsWithChildren) {
 	return (
 		<html lang="en">
 			<body>

@@ -1,15 +1,12 @@
 "use client";
 
+import type { PropsWithChildren } from "react";
 import { AuthButton } from "../components/AuthButton";
 import { Navigation } from "../components/Navigation";
 import styles from "./ClientLayout.module.css";
 import { Providers } from "./Providers";
 
-export default function ClientLayout({
-	children,
-}: {
-	children: React.ReactNode;
-}) {
+export default function ClientLayout({ children }: PropsWithChildren) {
 	return (
 		<Providers>
 			<main className={styles.main}>

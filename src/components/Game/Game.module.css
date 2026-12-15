@@ -1,15 +1,29 @@
-/* Undo and redo sit either side of Roll. Both icon buttons have the same fixed
-   width, so Roll stays centred whether they are lit or grey. */
+/* Undo, Roll and Redo share one height. On narrow screens they fill the row. */
 .actions {
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	gap: calc(var(--spacing) * 2);
+	gap: calc(var(--spacing) * 6);
 	margin-block: calc(var(--spacing) * 2);
 }
 
-.icon {
-	width: 3.5rem;
+.actions > .action {
 	display: flex;
+	align-items: center;
 	justify-content: center;
+	width: calc(var(--spacing) * 14);
+	height: calc(var(--spacing) * 14);
+	margin: 0;
+	padding: 0;
+}
+
+@media (max-width: 40rem) {
+	.actions {
+		width: 100%;
+	}
+
+	.actions > .action {
+		flex: 1;
+		width: auto;
+	}
 }

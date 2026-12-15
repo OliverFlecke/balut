@@ -1,5 +1,5 @@
+import { Dices, Redo2, Undo2 } from "lucide-react";
 import { useEffect, useReducer, useState } from "react";
-import { FaRedo, FaUndo } from "react-icons/fa";
 import type { Category } from "../../Category";
 import { Button } from "../../styles/elements";
 import { Board } from "../Board/Board";
@@ -95,31 +95,34 @@ export const Game = ({ onTurnFinished }: GameProps) => {
 
 			<div className={styles.actions}>
 				<Button
-					className={styles.icon}
+					className={styles.action}
 					aria-label="Undo"
 					title="Undo"
 					variant={canUndo ? "primary" : "disabled"}
 					disabled={!canUndo}
 					onClick={() => dispatch({ type: "undo" })}
 				>
-					<FaUndo />
+					<Undo2 size={24} />
 				</Button>
 				<Button
+					className={styles.action}
+					aria-label="Roll"
+					title="Roll"
 					variant={cannotRoll ? "disabled" : "primary"}
 					onClick={executeRoll}
 					disabled={cannotRoll}
 				>
-					Roll
+					<Dices size={24} />
 				</Button>
 				<Button
-					className={styles.icon}
+					className={styles.action}
 					aria-label="Redo"
 					title="Redo"
 					variant={canRedo ? "primary" : "disabled"}
 					disabled={!canRedo}
 					onClick={() => dispatch({ type: "redo" })}
 				>
-					<FaRedo />
+					<Redo2 size={24} />
 				</Button>
 			</div>
 

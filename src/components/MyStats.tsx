@@ -1,31 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
-interface Summary {
-	played: number;
-	wins?: number | null;
-	total: number | null;
-	average: number | null;
-	best: number | null;
-	worst: number | null;
-}
-
-interface Stats {
-	multiplayer: Summary | null;
-	single: Summary | null;
-}
+import { type Summary, useMyStats } from "../api/queries";
 
 // Renders nothing unless signed in (the API returns 401 otherwise).
 export const MyStats = () => {
-	const [stats, setStats] = useState<Stats | null>(null);
-
-	useEffect(() => {
-		fetch("/api/stats/me")
-			.then((r) => (r.ok ? (r.json() as Promise<Stats>) : null))
-			.then(setStats)
-			.catch(() => setStats(null));
-	}, []);
+	const { data: stats } = useMyStats();
 
 	if (!stats) return null;
 

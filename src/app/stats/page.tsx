@@ -2,64 +2,19 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useState } from "react";
+import { Suspense } from "react";
+import { ApiError } from "../../api/http";
+import { useGame, useGames } from "../../api/queries";
 import { Board } from "../../components/Board/Board";
 import { MyStats } from "../../components/MyStats";
-import type { BalutValues } from "../../shared/game";
 import { H3, H4 } from "../../styles/elements";
 import styles from "./page.module.css";
 
-interface GameRow {
-	game_id: string;
-	game_type: "single" | "multiplayer";
-	finished_at: string;
-	score: number;
-	player_count: number | null;
-	placement: number | null;
-}
-
-interface GameList {
-	page: number;
-	size: number;
-	total: number;
-	games: GameRow[];
-}
-
-interface GameDetail {
-	game_id: string;
-	game_type: "single" | "multiplayer";
-	finished_at: string;
-	players: {
-		you: boolean;
-		score: number;
-		placement: number;
-		board: BalutValues;
-	}[];
-}
-
-// status 401 = signed out, 404 = not one of your games, undefined data = loading.
-function useJson<T>(url: string) {
-	const [state, setState] = useState<{
-		data?: T;
-		status?: number;
-		url?: string;
-	}>({});
-	useEffect(() => {
-		fetch(url)
-			.then(async (r) =>
-				setState({
-					url,
-					status: r.status,
-					data: r.ok ? ((await r.json()) as T) : undefined,
-				}),
-			)
-			.catch(() => setState({ url, status: 0 }));
-	}, [url]);
-	return state.url === url ? state : {};
-}
-
 const localDate = (sqlTime: string) =>
 	new Date(`${sqlTime.replace(" ", "T")}Z`).toLocaleString();
+
+const isStatus = (error: unknown, status: number) =>
+	error instanceof ApiError && error.status === status;
 
 export default function StatsPage() {
 	return (
@@ -91,8 +46,8 @@ function SignedOut() {
 }
 
 function GameListView({ page }: { page: number }) {
-	const { data, status } = useJson<GameList>(`/api/stats/games?page=${page}`);
-	if (status === 401) return <SignedOut />;
+	const { data, error } = useGames(page);
+	if (isStatus(error, 401)) return <SignedOut />;
 	if (!data) return null;
 	const lastPage = Math.max(1, Math.ceil(data.total / data.size));
 
@@ -151,11 +106,9 @@ function GameListView({ page }: { page: number }) {
 }
 
 function GameView({ id }: { id: string }) {
-	const { data, status } = useJson<GameDetail>(
-		`/api/stats/games/${encodeURIComponent(id)}`,
-	);
-	if (status === 401) return <SignedOut />;
-	if (status === 404) return <p>Game not found.</p>;
+	const { data, error } = useGame(id);
+	if (isStatus(error, 401)) return <SignedOut />;
+	if (isStatus(error, 404)) return <p>Game not found.</p>;
 	if (!data) return null;
 
 	return (

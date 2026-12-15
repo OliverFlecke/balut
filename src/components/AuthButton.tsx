@@ -1,13 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useMe } from "../api/queries";
 import styles from "./AuthButton.module.css";
-
-interface User {
-	sub: string;
-	name: string;
-	picture?: string;
-}
 
 function initials(name: string): string {
 	return (
@@ -22,16 +17,9 @@ function initials(name: string): string {
 
 // Shows nothing until we know the session state, then a login link or an avatar that opens a menu.
 export const AuthButton = () => {
-	const [user, setUser] = useState<User | null | undefined>(undefined);
+	const { data: user, isPending } = useMe();
 	const [open, setOpen] = useState(false);
 	const menuRef = useRef<HTMLDivElement>(null);
-
-	useEffect(() => {
-		fetch("/api/me")
-			.then((r) => (r.ok ? (r.json() as Promise<User | null>) : null))
-			.then(setUser)
-			.catch(() => setUser(null));
-	}, []);
 
 	// Close on Escape or a click outside the menu.
 	useEffect(() => {
@@ -50,7 +38,7 @@ export const AuthButton = () => {
 		};
 	}, [open]);
 
-	if (user === undefined) return null;
+	if (isPending) return null;
 
 	if (!user) {
 		return (

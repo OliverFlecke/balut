@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { API_BASE } from "../api/http";
 import type {
 	ClientMessage,
 	ErrorCode,
@@ -6,8 +7,6 @@ import type {
 	ServerMessage,
 } from "../worker/room";
 
-// Empty in production (same origin). Set to e.g. http://localhost:3000 for `cf dev`.
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "";
 const SESSION_KEY = "balut.session";
 
 export interface Session {
@@ -31,12 +30,6 @@ export function loadSession(code: string): Session | null {
 
 export function saveSession(session: Session) {
 	localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-}
-
-export async function createGame(): Promise<string> {
-	const res = await fetch(`${API_BASE}/api/games`, { method: "POST" });
-	if (!res.ok) throw new Error(`create failed: ${res.status}`);
-	return ((await res.json()) as { code: string }).code;
 }
 
 function wsUrl(code: string): string {

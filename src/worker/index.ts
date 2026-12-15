@@ -1,19 +1,11 @@
 import handler from "vinext/server/app-router-entry";
-import {
-	CORS,
-	connectGame,
-	createGame,
-	getGame,
-	getMe,
-	getMyStats,
-	json,
-	listGames,
-	saveSingleGame,
-} from "./api";
+import { CORS, connectGame, createGame } from "./api";
 import { callback, login, logout } from "./auth";
 
 export { GameRoom } from "./GameRoom";
 
+// Only what needs the Worker entry stays here: Durable Object routes and auth.
+// Everything else (REST under /api/) is an app route handler in src/app/api/.
 export default {
 	async fetch(
 		request: Request,
@@ -31,14 +23,6 @@ export default {
 		switch (`${method} ${path}`) {
 			case "POST /api/games":
 				return createGame(ctx);
-			case "GET /api/me":
-				return getMe(request, env);
-			case "GET /api/stats/me":
-				return getMyStats(request, env);
-			case "GET /api/stats/games":
-				return listGames(request, env, url);
-			case "POST /api/stats/single":
-				return saveSingleGame(request, env);
 			case "GET /auth/login":
 				return login(request, env);
 			case "GET /auth/callback":
@@ -52,14 +36,8 @@ export default {
 		if (game && request.headers.get("Upgrade") === "websocket") {
 			return connectGame(request, ctx, game[1]);
 		}
-		const statsGame = path.match(/^\/api\/stats\/games\/([^/]+)$/);
-		if (statsGame && method === "GET") {
-			return getGame(request, env, statsGame[1]);
-		}
 
-		if (path.startsWith("/api/")) return json({ error: "not_found" }, 404);
-
-		// Everything else is the vinext App Router.
+		// Everything else is the vinext App Router, including src/app/api/.
 		return handler.fetch(request, env, ctx);
 	},
 } satisfies ExportedHandler<Env>;

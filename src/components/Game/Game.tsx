@@ -51,24 +51,30 @@ export const Game = ({ onTurnFinished }: GameProps) => {
 	);
 	useEffect(() => saveHistory(history), [history]);
 
-	// The 1s window runs regardless, so the sound and the lock-out last the same time.
 	const executeRoll = () => {
 		const dice = doRoll(state.locked, state.roll);
 		const land = () =>
 			dispatch({ type: "event", event: { type: "rolled", dice } });
+		if (!motion) {
+			// No spin to wait for: show the result and leave the buttons free while the sound plays.
+			land();
+			const stopRattle = sound ? playDiceRattle() : undefined;
+			setTimeout(() => stopRattle?.(), 1000);
+			return;
+		}
 		setSpinning(true);
-		const interval = motion
-			? setInterval(() => setSpinFrame(doRoll(state.locked, state.roll)), 50)
-			: undefined;
+		const interval = setInterval(
+			() => setSpinFrame(doRoll(state.locked, state.roll)),
+			50,
+		);
 		const stopRattle = sound ? playDiceRattle() : () => {};
-		if (!motion) land();
 
 		setTimeout(() => {
 			clearInterval(interval);
 			stopRattle();
 			setSpinFrame(undefined);
 			setSpinning(false);
-			if (motion) land();
+			land();
 		}, 1000);
 	};
 	const toggleLock = (index: number) => {
@@ -85,10 +91,9 @@ export const Game = ({ onTurnFinished }: GameProps) => {
 	const cannotRoll = state.rollNumber === 3 || spinning;
 	const canUndo = !spinning && history.events.some((e) => e.type === "filled");
 	const canRedo = !spinning && history.undone.length > 0;
-	const animating = spinning && motion;
 	const shown =
-		(animating ? spinFrame : state.roll) ?? (mounted ? idleDice : undefined);
-	const idle = animating ? !spinFrame : !state.roll;
+		(spinning ? spinFrame : state.roll) ?? (mounted ? idleDice : undefined);
+	const idle = spinning ? !spinFrame : !state.roll;
 
 	return (
 		<div className="center-column">

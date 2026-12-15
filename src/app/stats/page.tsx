@@ -86,22 +86,28 @@ function GameListView({ page }: { page: number }) {
 					</tbody>
 				</table>
 			)}
-			<div className={styles.pager}>
-				{page > 1 ? (
-					<Link href={`/stats?page=${page - 1}`}>Previous</Link>
-				) : (
-					<span />
-				)}
-				<span>
-					Page {page} of {lastPage}
-				</span>
-				{page < lastPage ? (
-					<Link href={`/stats?page=${page + 1}`}>Next</Link>
-				) : (
-					<span />
-				)}
-			</div>
+			<Pager page={page} lastPage={lastPage} />
 		</>
+	);
+}
+
+function Pager({ page, lastPage }: { page: number; lastPage: number }) {
+	return (
+		<div className={styles.pager}>
+			{page > 1 ? (
+				<Link href={`/stats?page=${page - 1}`}>Previous</Link>
+			) : (
+				<span />
+			)}
+			<span>
+				Page {page} of {lastPage}
+			</span>
+			{page < lastPage ? (
+				<Link href={`/stats?page=${page + 1}`}>Next</Link>
+			) : (
+				<span />
+			)}
+		</div>
 	);
 }
 

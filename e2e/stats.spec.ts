@@ -101,6 +101,9 @@ test("finishing a single-player game saves it, and a failed save can be retried"
 	await expect.poll(() => bodies.length).toBe(1);
 
 	await expect(page.getByText("Couldn't save your game")).toBeVisible();
+	// The error toast stays until dismissed, past sonner's default duration.
+	await page.waitForTimeout(6000);
+	await expect(page.getByText("Couldn't save your game")).toBeVisible();
 	await page.getByRole("button", { name: "Retry" }).click();
 	await expect(page.getByText("Game saved")).toBeVisible();
 

@@ -8,8 +8,23 @@ export class ApiError extends Error {
 }
 
 export async function request<T>(path: string, init?: RequestInit): Promise<T> {
-	const res = await fetch(`${API_BASE}${path}`, init);
-	if (!res.ok) throw new ApiError(res.status);
+	const label = `API ${init?.method ?? "GET"} ${path}`;
+	let res: Response;
+	try {
+		res = await fetch(`${API_BASE}${path}`, init);
+	} catch (error) {
+		console.error(`${label} failed (network)`, error);
+		throw error;
+	}
+	if (!res.ok) {
+		// 401 is expected for signed-out visitors, so it isn't logged.
+		if (res.status !== 401)
+			console.error(
+				`${label} -> ${res.status}`,
+				await res.text().catch(() => ""),
+			);
+		throw new ApiError(res.status);
+	}
 	return (await res.json()) as T;
 }
 

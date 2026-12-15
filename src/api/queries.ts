@@ -105,6 +105,8 @@ export const useSubmitSingle = () => {
 		// Retry sends the same gameId, so the server ignores it if the first save got through.
 		onError: (_error, input) =>
 			toast.error("Couldn't save your game", {
+				// Stays until dismissed, so it can be read and reported.
+				duration: Number.POSITIVE_INFINITY,
 				action: { label: "Retry", onClick: () => mutation.mutate(input) },
 			}),
 	});

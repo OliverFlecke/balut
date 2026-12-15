@@ -67,6 +67,12 @@
 			"minimumReleaseAge": "7 days"
 		},
 		{
+			"description": "mise biome tags are prefixed with @biomejs/biome@",
+			"matchManagers": ["mise"],
+			"matchPackageNames": ["biomejs/biome"],
+			"extractVersion": "^@biomejs/biome@(?<version>.+)$"
+		},
+		{
 			"description": "bump biome in mise.toml and the biome.json schema together",
 			"matchPackageNames": ["@biomejs/biome", "biome", "biomejs/biome"],
 			"groupName": "biome"

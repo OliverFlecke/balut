@@ -2,6 +2,7 @@
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { type PropsWithChildren, useState } from "react";
+import { Toaster } from "sonner";
 import { shouldRetry } from "@/api/http";
 
 export function Providers({ children }: PropsWithChildren) {
@@ -12,6 +13,9 @@ export function Providers({ children }: PropsWithChildren) {
 			}),
 	);
 	return (
-		<QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+		<QueryClientProvider client={queryClient}>
+			{children}
+			<Toaster />
+		</QueryClientProvider>
 	);
 }

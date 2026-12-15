@@ -4,6 +4,7 @@ import {
 	useQuery,
 	useQueryClient,
 } from "@tanstack/react-query";
+import { toast } from "sonner";
 import { request, shouldRetry } from "@/api/http";
 import type { BalutValues } from "@/shared/game";
 
@@ -90,15 +91,24 @@ export const useGame = (id: string) =>
 // Refreshes the summary and the game list after a new result is saved.
 export const useSubmitSingle = () => {
 	const queryClient = useQueryClient();
-	return useMutation({
+	const mutation = useMutation({
 		mutationFn: (input: { values: BalutValues; gameId: string }) =>
 			request<{ ok: boolean }>("/api/stats/single", {
 				method: "POST",
 				headers: { "Content-Type": "application/json" },
 				body: JSON.stringify(input),
 			}),
-		onSuccess: () => queryClient.invalidateQueries({ queryKey: ["stats"] }),
+		onSuccess: () => {
+			toast.success("Game saved");
+			return queryClient.invalidateQueries({ queryKey: ["stats"] });
+		},
+		// Retry sends the same gameId, so the server ignores it if the first save got through.
+		onError: (_error, input) =>
+			toast.error("Couldn't save your game", {
+				action: { label: "Retry", onClick: () => mutation.mutate(input) },
+			}),
 	});
+	return mutation;
 };
 
 export const useCreateGame = () =>

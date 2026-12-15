@@ -1,4 +1,11 @@
-import { useCallback, useEffect, useReducer, useState } from "react";
+import {
+	useCallback,
+	useEffect,
+	useMemo,
+	useReducer,
+	useRef,
+	useState,
+} from "react";
 import type { Category } from "../../Category";
 import { Button } from "../../styles/elements";
 import { Board } from "../Board/Board";
@@ -9,15 +16,13 @@ const DICE_KEYS = ["dice-0", "dice-1", "dice-2", "dice-3", "dice-4"];
 
 import { playDiceRattle } from "../../shared/diceSound";
 import { doRoll } from "../../shared/game";
-import { ClearBoard } from "./state/actions/ClearBoard";
-import { ResetRollAction } from "./state/actions/ResetRollAction";
-import { RollAction } from "./state/actions/RollAction";
-import { StoreValue } from "./state/actions/StoreValue";
-import { ToggleDiceAction } from "./state/actions/ToggleDiceAction";
 import {
 	type BalutValues,
-	gameReducer,
-	initialGameState,
+	derive,
+	type GameEvent,
+	historyReducer,
+	initialHistory,
+	saveHistory,
 	type Value,
 } from "./state/GameState";
 
@@ -26,48 +31,87 @@ interface GameProps {
 }
 
 export const Game = ({ onTurnFinished }: GameProps) => {
-	const [state, dispatch] = useReducer(gameReducer, initialGameState());
+	const [history, dispatch] = useReducer(
+		historyReducer,
+		undefined,
+		initialHistory,
+	);
+	const state = useMemo(() => derive(history.events), [history.events]);
 	const [roll, setRoll] = useState(state.roll);
+	const [spinning, setSpinning] = useState(false);
 	useEffect(() => setRoll(state.roll), [state.roll]);
+	useEffect(() => saveHistory(history), [history]);
+
+	// The spin's timeout reads the latest state, not the one from when Roll was clicked.
+	const latest = useRef(state);
+	useEffect(() => {
+		latest.current = state;
+	});
 
 	const executeRoll = useCallback(() => {
+		setSpinning(true);
 		const interval = setInterval(() => {
-			setRoll(doRoll(state.locked, state.roll));
+			setRoll(doRoll(latest.current.locked, latest.current.roll));
 		}, 50);
 		const stopRattle = playDiceRattle();
 
 		setTimeout(() => {
 			clearInterval(interval);
 			stopRattle();
-			dispatch(new RollAction());
+			const { locked, roll } = latest.current;
+			dispatch({
+				type: "event",
+				event: { type: "rolled", dice: doRoll(locked, roll) },
+			});
+			setSpinning(false);
 		}, 1000);
-	}, [state]);
+	}, []);
 	const toggleLock = useCallback(
-		(index: number) => dispatch(new ToggleDiceAction(index)),
+		(index: number) =>
+			dispatch({ type: "event", event: { type: "toggled", index } }),
 		[],
 	);
-	const newRoll = useCallback(() => {
-		dispatch(new ResetRollAction());
-	}, []);
 	const writeValue = useCallback(
 		(category: Category, index: number, value: Value) => {
-			const action = new StoreValue(category, index, value);
-			dispatch(action);
-			newRoll();
-			if (onTurnFinished) {
-				onTurnFinished(action.reduce(state).values);
-			}
+			const event: GameEvent = { type: "filled", category, index, value };
+			dispatch({ type: "event", event });
+			onTurnFinished?.(derive([...history.events, event]).values);
 		},
-		[newRoll, state, onTurnFinished],
+		[history.events, onTurnFinished],
 	);
-	const clearBoard = useCallback(() => {
-		dispatch(new ClearBoard());
-		dispatch(new ResetRollAction());
-	}, []);
+	const clearBoard = useCallback(() => dispatch({ type: "reset" }), []);
+	const undo = useCallback(() => dispatch({ type: "undo" }), []);
+	const redo = useCallback(() => dispatch({ type: "redo" }), []);
+
+	const cannotRoll = state.rollNumber === 3 || spinning;
+	const canUndo = history.events.some((e) => e.type === "filled");
+	const canRedo = history.undone.length > 0;
 
 	return (
 		<div className="center-column">
 			<Board roll={state.roll} values={state.values} writeValue={writeValue} />
+			{(canUndo || canRedo) && (
+				<div className="button-row">
+					{canUndo && (
+						<Button
+							variant={spinning ? "disabled" : "primary"}
+							disabled={spinning}
+							onClick={undo}
+						>
+							Undo
+						</Button>
+					)}
+					{canRedo && (
+						<Button
+							variant={spinning ? "disabled" : "primary"}
+							disabled={spinning}
+							onClick={redo}
+						>
+							Redo
+						</Button>
+					)}
+				</div>
+			)}
 			<h3>
 				{state.rollNumber === 0
 					? "Roll your dice!"
@@ -87,9 +131,9 @@ export const Game = ({ onTurnFinished }: GameProps) => {
 
 			<div className="button-row">
 				<Button
-					variant={state.rollNumber === 3 ? "disabled" : "primary"}
+					variant={cannotRoll ? "disabled" : "primary"}
 					onClick={executeRoll}
-					disabled={state.rollNumber === 3}
+					disabled={cannotRoll}
 				>
 					Roll
 				</Button>

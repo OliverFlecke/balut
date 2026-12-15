@@ -1,3 +1,4 @@
+import { Settings } from "lucide-react";
 import Link from "next/link";
 import styles from "@/components/Navigation.module.css";
 import { Li, Ul } from "@/styles/elements";
@@ -18,6 +19,16 @@ export const Navigation = () => (
 			<Li>
 				<Link href="/stats" className={styles.link}>
 					Stats
+				</Link>
+			</Li>
+			<Li>
+				<Link
+					href="/settings"
+					className={styles.icon}
+					aria-label="Settings"
+					title="Settings"
+				>
+					<Settings size={28} />
 				</Link>
 			</Li>
 		</Ul>

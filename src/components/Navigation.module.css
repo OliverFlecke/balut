@@ -11,3 +11,9 @@
 	text-decoration-line: none;
 	color: var(--color-blue-400);
 }
+
+.icon {
+	display: flex;
+	margin-inline: calc(var(--spacing) * 2);
+	color: var(--color-blue-400);
+}

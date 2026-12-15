@@ -4,7 +4,7 @@ import { defineConfig } from "vite";
 
 export default defineConfig({
 	plugins: [
-		vinext(),
+		vinext({ react: { compiler: true } }),
 		cloudflare({
 			viteEnvironment: {
 				name: "rsc",

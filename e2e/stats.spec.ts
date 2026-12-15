@@ -68,7 +68,9 @@ const almostFinished = () => {
 	const keys = Object.keys(values);
 	for (const key of keys) values[key] = [0, 0, 0, 0];
 	values[keys[keys.length - 1]] = [null, 0, 0, 0];
-	return JSON.stringify({ rollNumber: 0, locked: resetLocked(), values });
+	// The game is stored as an event log, starting from a restored state.
+	const state = { rollNumber: 0, locked: resetLocked(), values };
+	return JSON.stringify({ events: [{ type: "restored", state }], undone: [] });
 };
 
 test("finishing a single-player game saves it, and a failed save can be retried", async ({
@@ -76,7 +78,7 @@ test("finishing a single-player game saves it, and a failed save can be retried"
 }) => {
 	await signedIn(page);
 	await page.addInitScript(
-		(state) => localStorage.setItem("gameState", state),
+		(history) => localStorage.setItem("gameHistory", history),
 		almostFinished(),
 	);
 	const bodies: string[] = [];

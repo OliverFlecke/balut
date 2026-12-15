@@ -1,5 +1,6 @@
 "use client";
 
+import { LogIn } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useMe } from "@/api/queries";
 import styles from "@/components/AuthButton.module.css";
@@ -42,8 +43,13 @@ export const AuthButton = () => {
 
 	if (!user) {
 		return (
-			<a href="/auth/login" className={styles.link}>
-				Log in
+			<a
+				href="/auth/login"
+				className={styles.link}
+				aria-label="Log in"
+				title="Log in"
+			>
+				<LogIn size={28} />
 			</a>
 		);
 	}

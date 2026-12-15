@@ -220,3 +220,34 @@ test("a late joiner is turned away once the game has started", async ({
 	await late.getByRole("button", { name: "Join", exact: true }).click();
 	await expect(late.getByText("This game has already started")).toBeVisible();
 });
+
+test("solo: undo takes back a fill and keeps the roll count, redo puts it back", async ({
+	open,
+}) => {
+	const page = await open();
+	await visit(page, "/");
+	await rollButton(page).click();
+	await expect(page.getByText("Roll #1 of 3")).toBeVisible();
+	await expect(rollButton(page)).toBeEnabled({ timeout: 5000 });
+	const rollX = (await rollButton(page).boundingBox())?.x;
+
+	const undo = page.getByRole("button", { name: "Undo", exact: true });
+	const redo = page.getByRole("button", { name: "Redo", exact: true });
+	await expect(undo).toBeDisabled();
+	await expect(redo).toBeDisabled();
+	await page.locator('[class*="suggestion"]').first().click();
+	await expect(undo).toBeEnabled();
+	await expect(redo).toBeDisabled();
+
+	await undo.click();
+	await expect(undo).toBeDisabled();
+	await expect(redo).toBeEnabled();
+	await expect(page.getByText("Roll #1 of 3")).toBeVisible();
+	await expect(rollButton(page)).toBeEnabled();
+	expect((await rollButton(page).boundingBox())?.x).toBeCloseTo(rollX ?? 0);
+
+	await redo.click();
+	await expect(redo).toBeDisabled();
+	await expect(undo).toBeEnabled();
+	await expect(page.getByText("Roll your dice!")).toBeVisible();
+});

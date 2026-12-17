@@ -10,16 +10,16 @@ importers:
     dependencies:
       '@tanstack/react-query':
         specifier: ^5.108.7
-        version: 5.108.7(@types/react@19.3.3)(react@19.3.1)
+        version: 5.108.7(@types/react@19.3.4)(react@19.3.1)
       '@vinext/cloudflare':
         specifier: ^1.5.1
-        version: 1.5.1(@cloudflare/vite-plugin@2.0.3(@types/node@26.6.12)(vite@8.4.2(@types/node@26.6.12)(terser@5.51.4))(workerd@1.20261208.1))(cf@1.1.0(@types/node@26.6.12))(vinext@1.4.9(@types/node@26.6.12)(@vitejs/plugin-react@6.3.1(oxc-transform-react@0.162.0)(vite@8.4.2(@types/node@26.6.12)(terser@5.51.4)))(@vitejs/plugin-rsc@0.5.41(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.113.0(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))))(react@19.3.1)(vite@8.4.2(@types/node@26.6.12)(terser@5.51.4)))(next@16.5.1(@playwright/test@1.66.0)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.113.0(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))))(react@19.3.1)(vite@8.4.2(@types/node@26.6.12)(terser@5.51.4)))
+        version: 1.5.1(@cloudflare/vite-plugin@2.0.3(@types/node@26.6.12)(vite@8.4.3(@types/node@26.6.12)(terser@5.51.4))(workerd@1.20261208.1))(cf@1.1.0(@types/node@26.6.12))(vinext@1.4.9(@types/node@26.6.12)(@vitejs/plugin-react@6.3.1(oxc-transform-react@0.163.0)(vite@8.4.3(@types/node@26.6.12)(terser@5.51.4)))(@vitejs/plugin-rsc@0.5.41(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.113.0(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))))(react@19.3.1)(vite@8.4.3(@types/node@26.6.12)(terser@5.51.4)))(next@16.5.1(@playwright/test@1.66.0)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.113.0(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))))(react@19.3.1)(vite@8.4.3(@types/node@26.6.12)(terser@5.51.4)))
       jose:
         specifier: ^6.3.1
         version: 6.3.1
       lucide-react:
         specifier: ^1.91.0
-        version: 1.92.0(@types/react@19.3.3)(react@19.3.1)
+        version: 1.92.0(@types/react@19.3.4)(react@19.3.1)
       next:
         specifier: ^16.3.3
         version: 16.5.1(@playwright/test@1.66.0)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -34,14 +34,14 @@ importers:
         version: 19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.113.0(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12)))
       sonner:
         specifier: ^2.0.8
-        version: 2.0.8(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 2.0.8(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       vinext:
         specifier: ^1.4.8
-        version: 1.4.9(@types/node@26.6.12)(@vitejs/plugin-react@6.3.1(oxc-transform-react@0.162.0)(vite@8.4.2(@types/node@26.6.12)(terser@5.51.4)))(@vitejs/plugin-rsc@0.5.41(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.113.0(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))))(react@19.3.1)(vite@8.4.2(@types/node@26.6.12)(terser@5.51.4)))(next@16.5.1(@playwright/test@1.66.0)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.113.0(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))))(react@19.3.1)(vite@8.4.2(@types/node@26.6.12)(terser@5.51.4))
+        version: 1.4.9(@types/node@26.6.12)(@vitejs/plugin-react@6.3.1(oxc-transform-react@0.163.0)(vite@8.4.3(@types/node@26.6.12)(terser@5.51.4)))(@vitejs/plugin-rsc@0.5.41(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.113.0(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))))(react@19.3.1)(vite@8.4.3(@types/node@26.6.12)(terser@5.51.4)))(next@16.5.1(@playwright/test@1.66.0)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.113.0(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))))(react@19.3.1)(vite@8.4.3(@types/node@26.6.12)(terser@5.51.4))
     devDependencies:
       '@cloudflare/vite-plugin':
         specifier: ^2.0.3
-        version: 2.0.3(@types/node@26.6.12)(vite@8.4.2(@types/node@26.6.12)(terser@5.51.4))(workerd@1.20261208.1)
+        version: 2.0.3(@types/node@26.6.12)(vite@8.4.3(@types/node@26.6.12)(terser@5.51.4))(workerd@1.20261208.1)
       '@playwright/test':
         specifier: ^1.66.0
         version: 1.66.0
@@ -50,31 +50,31 @@ importers:
         version: 26.6.12
       '@types/react':
         specifier: ^19.2.18
-        version: 19.3.3
+        version: 19.3.4
       '@types/react-dom':
         specifier: ^19.2.5
-        version: 19.3.0(@types/react@19.3.3)
+        version: 19.3.0(@types/react@19.3.4)
       '@vitejs/plugin-react':
         specifier: ^6.3.1
-        version: 6.3.1(oxc-transform-react@0.162.0)(vite@8.4.2(@types/node@26.6.12)(terser@5.51.4))
+        version: 6.3.1(oxc-transform-react@0.163.0)(vite@8.4.3(@types/node@26.6.12)(terser@5.51.4))
       '@vitejs/plugin-rsc':
         specifier: ^0.5.41
-        version: 0.5.41(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.113.0(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))))(react@19.3.1)(vite@8.4.2(@types/node@26.6.12)(terser@5.51.4))
+        version: 0.5.41(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.113.0(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))))(react@19.3.1)(vite@8.4.3(@types/node@26.6.12)(terser@5.51.4))
       cf:
         specifier: ^1.1.0
         version: 1.1.0(@types/node@26.6.12)
       oxc-transform-react:
-        specifier: 0.162.0
-        version: 0.162.0
+        specifier: 0.163.0
+        version: 0.163.0
       typescript:
         specifier: ^7.0.2
         version: 7.0.2
       vite:
-        specifier: 8.4.2
-        version: 8.4.2(@types/node@26.6.12)(terser@5.51.4)
+        specifier: 8.4.3
+        version: 8.4.3(@types/node@26.6.12)(terser@5.51.4)
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@types/node@26.6.12)(vite@8.4.2(@types/node@26.6.12)(terser@5.51.4))
+        version: 5.1.2(@types/node@26.6.12)(vite@8.4.3(@types/node@26.6.12)(terser@5.51.4))
 
 packages:
 
@@ -621,124 +621,124 @@ packages:
   '@oxc-project/types@0.161.0':
     resolution: {integrity: sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg==}
 
-  '@oxc-transform-react/binding-android-arm-eabi@0.162.0':
-    resolution: {integrity: sha512-nAn81DJJiB5G9w7GWSRp4lP1WKRP2o6SpVO4osy4GF70wEo2gbg7PTP7Qesb75iRSo2h4Q0LiNrWKTCCj4g5Rg==}
+  '@oxc-transform-react/binding-android-arm-eabi@0.163.0':
+    resolution: {integrity: sha512-ZZL0UOJzY7hf9NaWjfizDcrtxP3mildkXA0OxT7FUx9IrRe0RJpDlPGLxntTnoJlIpj25xXe7D+3/JKm8r4igw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm]
     os: [android]
 
-  '@oxc-transform-react/binding-android-arm64@0.162.0':
-    resolution: {integrity: sha512-Vc1Wkb31a0s7iCmPHu73cY/Rdx94P6Abv01rXN3D0gjiNBJSYJAG/iHM8TZRAFQkcRzKt3ypx3k8bRMJBsCadw==}
+  '@oxc-transform-react/binding-android-arm64@0.163.0':
+    resolution: {integrity: sha512-+yyC76oYsTRJSRa09SigqFatkJHdicJwk9jjMooyOtxaynDkzJxblrsATeVwoFne2vh2ASDzKijY+mSl+E2+nw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [android]
 
-  '@oxc-transform-react/binding-darwin-arm64@0.162.0':
-    resolution: {integrity: sha512-VfXhP1XPcFzZyWjYrUa8O+hi8sqsrgI+03LmhyDudPRFfLZwjuV1vmR5JtKBlr4cyKRIfPBGrmOQ6rvbgYTrvA==}
+  '@oxc-transform-react/binding-darwin-arm64@0.163.0':
+    resolution: {integrity: sha512-wiJfRCQcF6I81rhWE61REfY+QWc42CNE639c45hZnDuCJPCb43zJgpt8Rb/OtSHZvuzvh3+iK7cdI77nIPq7BQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [darwin]
 
-  '@oxc-transform-react/binding-darwin-x64@0.162.0':
-    resolution: {integrity: sha512-RE4W7/T19HOpuJn0qatiGv4HOjFDFS11QCv3CqscWcDeyeXw8JWnwQ7J7/iGQnq8c38QHur5LhqxDg/ppi+FHw==}
+  '@oxc-transform-react/binding-darwin-x64@0.163.0':
+    resolution: {integrity: sha512-tJzKF6gpGUsyu2zBDSM1ogRrYl9lML5sBUpR7rIPo75TcY7mDUIIBA+k9wUULFj9qNGD6Fe9w48O0S57fA11pg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [darwin]
 
-  '@oxc-transform-react/binding-freebsd-x64@0.162.0':
-    resolution: {integrity: sha512-s5NkS52fAGdpUnITL5KMGJT767g2fWGMcw1Y8BSjSv/6uKtn++zzD7pSfxfqyfdxDnhgHdGUG9/OtQUwWuHu/g==}
+  '@oxc-transform-react/binding-freebsd-x64@0.163.0':
+    resolution: {integrity: sha512-bfJsqu/xYfJO7OMtcMfLL0WvHxE6k9EiK4+jUZ4yLltiIGNtBSWFC7tTHHDlc1KXKNy6U2qzK+/hhqSH1OxleA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [freebsd]
 
-  '@oxc-transform-react/binding-linux-arm-gnueabihf@0.162.0':
-    resolution: {integrity: sha512-XDi225GpUYjacS8S16J1p1caJ9TmBUxiDjSEatkMNgJf32Ik7Jx1Vb65NQB3EU1zwu/Svb+I/jsf9biImQH3wQ==}
+  '@oxc-transform-react/binding-linux-arm-gnueabihf@0.163.0':
+    resolution: {integrity: sha512-T6GrSBrTZurZjPyM1knkQGIOmX83kWipq14bP/Lnx3L3KhGk3/ok9Z1+2wjHiEN0d7BIbpo2+OuxqyunuNR5ZQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm]
     os: [linux]
 
-  '@oxc-transform-react/binding-linux-arm-musleabihf@0.162.0':
-    resolution: {integrity: sha512-HF+P7z1xqjOhAv+AL/7qYzRSuCp2jvzwrH7UYCbC/cSyH8c0n9oXiS42u1k0YkPaaR01wy3Vav0MNngs/ZjH1A==}
+  '@oxc-transform-react/binding-linux-arm-musleabihf@0.163.0':
+    resolution: {integrity: sha512-H1ajpwes8SrNa6KaI+D6jkUo2dxwqEWqVer7iLx4bqQ+aUFxhWZ3Q9mG088/paNuZizAxaBds1pPvBJnWjUWNw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm]
     os: [linux]
 
-  '@oxc-transform-react/binding-linux-arm64-gnu@0.162.0':
-    resolution: {integrity: sha512-1Q5gGeyK797iuOHamwV2J3AwFrLFwCgCTLLSQAVGB3mcDj3i+8UZu6zIu0fmXTyZtPCcqv82vSlXxhPQKu+5rQ==}
+  '@oxc-transform-react/binding-linux-arm64-gnu@0.163.0':
+    resolution: {integrity: sha512-xBq7qt0r/oMRbyKrlDwU3Ar6DrVJsI+lkh/BQGBvVdSfT+LdKo4CZRnMh3rQ9h7S7qsG5LYwNZVV98EwJ4JCRQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@oxc-transform-react/binding-linux-arm64-musl@0.162.0':
-    resolution: {integrity: sha512-cHiXIVZcsenwDxED0ud0JDFey3LQQXfuSB33WQu8tcN/+9gOPiedkmQygx61kiLBtHsfUM4JmQhFFohLfbT0yw==}
+  '@oxc-transform-react/binding-linux-arm64-musl@0.163.0':
+    resolution: {integrity: sha512-YTWI1XbQuK6nvV4S32n1o8jFGQvJHp2mjem71xZKFW2S5Foz6Iqfq2t/v8uwuFXJ+UdhBb74+T8SMxXXSNmSmQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@oxc-transform-react/binding-linux-ppc64-gnu@0.162.0':
-    resolution: {integrity: sha512-MgzK9KoQxt7H/TkESZ3MtxJUrTvxD+uDvsiq5H7zHlL7FvYmSZNQs6iKT6kRx5gnEyWMpqkY7HA56iRNR599eg==}
+  '@oxc-transform-react/binding-linux-ppc64-gnu@0.163.0':
+    resolution: {integrity: sha512-E10QrGUCAASmMCOFQ7R8T7h+WMJdc1puGj2kl++ZEKfnBknJZTU/fiCUwwaQ6vyMKJrbJkYR4kJ4U+N4m5IHXw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [ppc64]
     os: [linux]
     libc: [glibc]
 
-  '@oxc-transform-react/binding-linux-riscv64-gnu@0.162.0':
-    resolution: {integrity: sha512-Bz5ng6Z3pbT3UI3Ld3Bi2wvxf5q6iN9KUDO2z+KlfLeG9Xl3Fm5sYnTgis+elKsxCOAJyx1iyNGRIYHfMGL0wA==}
+  '@oxc-transform-react/binding-linux-riscv64-gnu@0.163.0':
+    resolution: {integrity: sha512-7u1z3+z+UBJl1PDvBmnHlgEckfpOlp7cqps1z+zFu/XBfgpiks6hI1wHkh6Cex3WlgVkpSW/xKH8dvoIS6GLgA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [riscv64]
     os: [linux]
     libc: [glibc]
 
-  '@oxc-transform-react/binding-linux-riscv64-musl@0.162.0':
-    resolution: {integrity: sha512-iXRhCdOIU/ffOiwbm/JlQSYs692DpcXzGFb8IwsNFnw87//CUEXHRNqBttV/Ju+ca8T3IEdBFp6fG53P+z19og==}
+  '@oxc-transform-react/binding-linux-riscv64-musl@0.163.0':
+    resolution: {integrity: sha512-UXh51U/U1zdaCz+Urzpde+T1Gdd1Ws6C88LxZW0m5dwJhOa0HnF+PTcPm/PCCH1qdnWZTfFOPw8mRy7WQFw84g==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [riscv64]
     os: [linux]
     libc: [musl]
 
-  '@oxc-transform-react/binding-linux-s390x-gnu@0.162.0':
-    resolution: {integrity: sha512-eVMYwreIi/KVuYXd7cRJIZsGmB0ekMYbDtXypAJOtLmOVJYRiljo33INZFY9VgKLa8xSkX3C6UBiFBIo9vPH/Q==}
+  '@oxc-transform-react/binding-linux-s390x-gnu@0.163.0':
+    resolution: {integrity: sha512-voAnFy9kozmSC6DdWCI0wZ78sigqED3F0aBdQTrXdTnoOC8jEf+JJBL028JOjoFzuIcRjFpO1ysyWWSpAC7NBA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [s390x]
     os: [linux]
     libc: [glibc]
 
-  '@oxc-transform-react/binding-linux-x64-gnu@0.162.0':
-    resolution: {integrity: sha512-6wpAyhEBlmhFnjX0pZRH8/KlTqgvJXzKQsjfxJXvK+VW3kqMdeKUkhLyVwytfKD28pfgd9EwIyuA2aLtg4T7FA==}
+  '@oxc-transform-react/binding-linux-x64-gnu@0.163.0':
+    resolution: {integrity: sha512-/CXeck6wOeD7Y6rAZj3BeGdJBINq9k8dDhzF1qfFX8U6pmOvokNE1b54iBv29KoiFhIPrzXIpg3m06a8aPDCzA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@oxc-transform-react/binding-linux-x64-musl@0.162.0':
-    resolution: {integrity: sha512-R91yoBRsLqpkRBJhvqbakRe+cbaopbPKvYs2CNif7u5NBIN/hjgqh3LiDQltu37ZNccOYSgfGoZH+8IqVgoVhg==}
+  '@oxc-transform-react/binding-linux-x64-musl@0.163.0':
+    resolution: {integrity: sha512-sbhdlobjft9lZ0A2D6Hl+EzW6jnKsfa/wRfx2BQymb/5R727NDrAdVWe5SD+EfCoh7nSKOpo35twUd8jx2slSw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@oxc-transform-react/binding-openharmony-arm64@0.162.0':
-    resolution: {integrity: sha512-PsHxYT5kkti5gwu7mwdQLAcsnos1bViwiqDA4TcpHBq6kf3jdoVQWv0oSyZb/aL7SRpI/iLNolDk43XUSvlKyg==}
+  '@oxc-transform-react/binding-openharmony-arm64@0.163.0':
+    resolution: {integrity: sha512-RJLZ84i97/QKgSvlExvfP3wEaG81IWfu7g+Kelnb0Fnpb/OOYSnhVcZCbOdMv7+WoYe1IF6+bFF4lzhbWzk+Yg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [openharmony]
 
-  '@oxc-transform-react/binding-win32-arm64-msvc@0.162.0':
-    resolution: {integrity: sha512-S4uhqUGeH7vHkLYU2bY8LSC20h4q/wm91VIeVL3MfnK35IYVbVT4uKKN2/TuPHuHEcC9E1/3V/LkPj0fcYyupg==}
+  '@oxc-transform-react/binding-win32-arm64-msvc@0.163.0':
+    resolution: {integrity: sha512-gX1icCl614okqZX8R0VAU5rLw+d4yGMV4cgexzrDs+HPtZlQt+Q6pnmjCL0pIf19OtxBkJcPUpstSPWYBI64vg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [win32]
 
-  '@oxc-transform-react/binding-win32-ia32-msvc@0.162.0':
-    resolution: {integrity: sha512-xj0AS1AEhXvyVbwCnPtOI/F5jw0fHoymBf39zc0h5CSeh6m4ZPK1/sd0Xa9ZoBhCLdGvUILz4Vbv7OeLeDXn2A==}
+  '@oxc-transform-react/binding-win32-ia32-msvc@0.163.0':
+    resolution: {integrity: sha512-DIJGw89fn1RlpErFuB0NGXlUCGjp1uGHLuqvXFM+LU6PcHPrma7iAYN6vHEFLsDSIApjik7jmxtZBI0gHGw+hw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [ia32]
     os: [win32]
 
-  '@oxc-transform-react/binding-win32-x64-msvc@0.162.0':
-    resolution: {integrity: sha512-guRI87XCrZc2ccleJjME3YXxKyjr7AtzdKjxIgBR8tNQGPFMmDv08t/IEN9vq0bMkejszpb94tCbnprfQOCIHw==}
+  '@oxc-transform-react/binding-win32-x64-msvc@0.163.0':
+    resolution: {integrity: sha512-XfCMELkGLuO2piGiYbOvnksVE1NRZjy2zNM3ycLJpLTzlkSonFstqmDe7WfwsqiTtnDF6ges32/Kzi917E71WQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [win32]
@@ -912,8 +912,8 @@ packages:
     peerDependencies:
       '@types/react': ^19.3.0
 
-  '@types/react@19.3.3':
-    resolution: {integrity: sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog==}
+  '@types/react@19.3.4':
+    resolution: {integrity: sha512-T+yZThgNTZ3fbdj82vUZZMO8JtHd6YiHXHhd65LkIyi8wrWmc3rMXgQsFM0M7AqNqkr+A0Yvvg9+Do6MlK5GbA==}
 
   '@types/ws@8.5.10':
     resolution: {integrity: sha512-vmQSUcfalpIq0R9q7uTo2lXs6eGIpt9wtnLdMv9LVpIjCA/+ufZRozlVoVelIYixx1ugCBKDhn89vnsEGOCx9A==}
@@ -1611,8 +1611,8 @@ packages:
     resolution: {integrity: sha512-5vvB5+W7ePv+p3uqxi+RcW1XAzLW0/hxt3/4X4Lc4qHudzOhmBiBwOY6DRob4WnanAEGvNcLjF+KNOufrUoEQw==}
     engines: {node: '>=12.20.0'}
 
-  oxc-transform-react@0.162.0:
-    resolution: {integrity: sha512-3a021XtU9ljvbSZvgE54CrIzw5DblsDNHuv04y+Rhyx+TlI6Xa4i7b0RLhj4e4fktoUkgdNAEk7OXYjE5qq8QQ==}
+  oxc-transform-react@0.163.0:
+    resolution: {integrity: sha512-KM99hrbcpxd3bjfr9uG5tkjuSshf34+howjDQ37E5EdGuue78hAoePyWdASPiRqnJl3Rpr8lzejSvpymsNNwCQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
 
   pako@0.2.9:
@@ -1875,8 +1875,8 @@ packages:
   vite-plugin-dynamic-import@1.6.0:
     resolution: {integrity: sha512-TM0sz70wfzTIo9YCxVFwS8OA9lNREsh+0vMHGSkWDTZ7bgd1Yjs5RV8EgB634l/91IsXJReg0xtmuQqP0mf+rg==}
 
-  vite@8.4.2:
-    resolution: {integrity: sha512-d4dCHvfwICKgIMhjM/z7jeDck0b8i/Wx+gXXKNPeJ/kWiwssd8b0euHVSV1AXPJfnT/WcTIaxsueWBemexUpzw==}
+  vite@8.4.3:
+    resolution: {integrity: sha512-mnTcDbQ162pSk9n/6RODI/jK0pz5CbqL23sIqwq6QUB3yseRLQZQX0lzrKP73vccwiE0aKCcI/WDQVX2dlp2Yg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
     peerDependencies:
@@ -2048,7 +2048,7 @@ snapshots:
     optionalDependencies:
       workerd: 1.20261208.1
 
-  '@cloudflare/vite-plugin@2.0.3(@types/node@26.6.12)(vite@8.4.2(@types/node@26.6.12)(terser@5.51.4))(workerd@1.20261208.1)':
+  '@cloudflare/vite-plugin@2.0.3(@types/node@26.6.12)(vite@8.4.3(@types/node@26.6.12)(terser@5.51.4))(workerd@1.20261208.1)':
     dependencies:
       '@cloudflare/build-output-utils': 1.0.2
       '@cloudflare/config': 1.1.1
@@ -2056,7 +2056,7 @@ snapshots:
       '@cloudflare/unenv-preset': 2.16.2(unenv@2.0.0-rc.24)(workerd@1.20261208.1)
       miniflare: 5.20261208.1(@types/node@26.6.12)
       unenv: 2.0.0-rc.24
-      vite: 8.4.2(@types/node@26.6.12)(terser@5.51.4)
+      vite: 8.4.3(@types/node@26.6.12)(terser@5.51.4)
       ws: 8.23.1
     transitivePeerDependencies:
       - '@types/node'
@@ -2414,61 +2414,61 @@ snapshots:
 
   '@oxc-project/types@0.161.0': {}
 
-  '@oxc-transform-react/binding-android-arm-eabi@0.162.0':
+  '@oxc-transform-react/binding-android-arm-eabi@0.163.0':
     optional: true
 
-  '@oxc-transform-react/binding-android-arm64@0.162.0':
+  '@oxc-transform-react/binding-android-arm64@0.163.0':
     optional: true
 
-  '@oxc-transform-react/binding-darwin-arm64@0.162.0':
+  '@oxc-transform-react/binding-darwin-arm64@0.163.0':
     optional: true
 
-  '@oxc-transform-react/binding-darwin-x64@0.162.0':
+  '@oxc-transform-react/binding-darwin-x64@0.163.0':
     optional: true
 
-  '@oxc-transform-react/binding-freebsd-x64@0.162.0':
+  '@oxc-transform-react/binding-freebsd-x64@0.163.0':
     optional: true
 
-  '@oxc-transform-react/binding-linux-arm-gnueabihf@0.162.0':
+  '@oxc-transform-react/binding-linux-arm-gnueabihf@0.163.0':
     optional: true
 
-  '@oxc-transform-react/binding-linux-arm-musleabihf@0.162.0':
+  '@oxc-transform-react/binding-linux-arm-musleabihf@0.163.0':
     optional: true
 
-  '@oxc-transform-react/binding-linux-arm64-gnu@0.162.0':
+  '@oxc-transform-react/binding-linux-arm64-gnu@0.163.0':
     optional: true
 
-  '@oxc-transform-react/binding-linux-arm64-musl@0.162.0':
+  '@oxc-transform-react/binding-linux-arm64-musl@0.163.0':
     optional: true
 
-  '@oxc-transform-react/binding-linux-ppc64-gnu@0.162.0':
+  '@oxc-transform-react/binding-linux-ppc64-gnu@0.163.0':
     optional: true
 
-  '@oxc-transform-react/binding-linux-riscv64-gnu@0.162.0':
+  '@oxc-transform-react/binding-linux-riscv64-gnu@0.163.0':
     optional: true
 
-  '@oxc-transform-react/binding-linux-riscv64-musl@0.162.0':
+  '@oxc-transform-react/binding-linux-riscv64-musl@0.163.0':
     optional: true
 
-  '@oxc-transform-react/binding-linux-s390x-gnu@0.162.0':
+  '@oxc-transform-react/binding-linux-s390x-gnu@0.163.0':
     optional: true
 
-  '@oxc-transform-react/binding-linux-x64-gnu@0.162.0':
+  '@oxc-transform-react/binding-linux-x64-gnu@0.163.0':
     optional: true
 
-  '@oxc-transform-react/binding-linux-x64-musl@0.162.0':
+  '@oxc-transform-react/binding-linux-x64-musl@0.163.0':
     optional: true
 
-  '@oxc-transform-react/binding-openharmony-arm64@0.162.0':
+  '@oxc-transform-react/binding-openharmony-arm64@0.163.0':
     optional: true
 
-  '@oxc-transform-react/binding-win32-arm64-msvc@0.162.0':
+  '@oxc-transform-react/binding-win32-arm64-msvc@0.163.0':
     optional: true
 
-  '@oxc-transform-react/binding-win32-ia32-msvc@0.162.0':
+  '@oxc-transform-react/binding-win32-ia32-msvc@0.163.0':
     optional: true
 
-  '@oxc-transform-react/binding-win32-x64-msvc@0.162.0':
+  '@oxc-transform-react/binding-win32-x64-msvc@0.163.0':
     optional: true
 
   '@playwright/test@1.66.0':
@@ -2554,12 +2554,12 @@ snapshots:
 
   '@tanstack/query-core@5.108.7': {}
 
-  '@tanstack/react-query@5.108.7(@types/react@19.3.3)(react@19.3.1)':
+  '@tanstack/react-query@5.108.7(@types/react@19.3.4)(react@19.3.1)':
     dependencies:
       '@tanstack/query-core': 5.108.7
       react: 19.3.1
     optionalDependencies:
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
 
   '@types/chai@5.2.3':
     dependencies:
@@ -2576,11 +2576,11 @@ snapshots:
     dependencies:
       undici-types: 8.9.0
 
-  '@types/react-dom@19.3.0(@types/react@19.3.3)':
+  '@types/react-dom@19.3.0(@types/react@19.3.4)':
     dependencies:
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
 
-  '@types/react@19.3.3':
+  '@types/react@19.3.4':
     dependencies:
       csstype: 3.2.4
 
@@ -2669,24 +2669,24 @@ snapshots:
     transitivePeerDependencies:
       - '@types/node'
 
-  '@vinext/cloudflare@1.5.1(@cloudflare/vite-plugin@2.0.3(@types/node@26.6.12)(vite@8.4.2(@types/node@26.6.12)(terser@5.51.4))(workerd@1.20261208.1))(cf@1.1.0(@types/node@26.6.12))(vinext@1.4.9(@types/node@26.6.12)(@vitejs/plugin-react@6.3.1(oxc-transform-react@0.162.0)(vite@8.4.2(@types/node@26.6.12)(terser@5.51.4)))(@vitejs/plugin-rsc@0.5.41(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.113.0(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))))(react@19.3.1)(vite@8.4.2(@types/node@26.6.12)(terser@5.51.4)))(next@16.5.1(@playwright/test@1.66.0)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.113.0(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))))(react@19.3.1)(vite@8.4.2(@types/node@26.6.12)(terser@5.51.4)))':
+  '@vinext/cloudflare@1.5.1(@cloudflare/vite-plugin@2.0.3(@types/node@26.6.12)(vite@8.4.3(@types/node@26.6.12)(terser@5.51.4))(workerd@1.20261208.1))(cf@1.1.0(@types/node@26.6.12))(vinext@1.4.9(@types/node@26.6.12)(@vitejs/plugin-react@6.3.1(oxc-transform-react@0.163.0)(vite@8.4.3(@types/node@26.6.12)(terser@5.51.4)))(@vitejs/plugin-rsc@0.5.41(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.113.0(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))))(react@19.3.1)(vite@8.4.3(@types/node@26.6.12)(terser@5.51.4)))(next@16.5.1(@playwright/test@1.66.0)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.113.0(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))))(react@19.3.1)(vite@8.4.3(@types/node@26.6.12)(terser@5.51.4)))':
     dependencies:
       '@cloudflare/workers-response-store': 1.2.1
-      vinext: 1.4.9(@types/node@26.6.12)(@vitejs/plugin-react@6.3.1(oxc-transform-react@0.162.0)(vite@8.4.2(@types/node@26.6.12)(terser@5.51.4)))(@vitejs/plugin-rsc@0.5.41(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.113.0(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))))(react@19.3.1)(vite@8.4.2(@types/node@26.6.12)(terser@5.51.4)))(next@16.5.1(@playwright/test@1.66.0)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.113.0(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))))(react@19.3.1)(vite@8.4.2(@types/node@26.6.12)(terser@5.51.4))
+      vinext: 1.4.9(@types/node@26.6.12)(@vitejs/plugin-react@6.3.1(oxc-transform-react@0.163.0)(vite@8.4.3(@types/node@26.6.12)(terser@5.51.4)))(@vitejs/plugin-rsc@0.5.41(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.113.0(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))))(react@19.3.1)(vite@8.4.3(@types/node@26.6.12)(terser@5.51.4)))(next@16.5.1(@playwright/test@1.66.0)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.113.0(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))))(react@19.3.1)(vite@8.4.3(@types/node@26.6.12)(terser@5.51.4))
     optionalDependencies:
-      '@cloudflare/vite-plugin': 2.0.3(@types/node@26.6.12)(vite@8.4.2(@types/node@26.6.12)(terser@5.51.4))(workerd@1.20261208.1)
+      '@cloudflare/vite-plugin': 2.0.3(@types/node@26.6.12)(vite@8.4.3(@types/node@26.6.12)(terser@5.51.4))(workerd@1.20261208.1)
       cf: 1.1.0(@types/node@26.6.12)
 
   '@vinext/types@1.0.2': {}
 
-  '@vitejs/plugin-react@6.3.1(oxc-transform-react@0.162.0)(vite@8.4.2(@types/node@26.6.12)(terser@5.51.4))':
+  '@vitejs/plugin-react@6.3.1(oxc-transform-react@0.163.0)(vite@8.4.3(@types/node@26.6.12)(terser@5.51.4))':
     dependencies:
       '@rolldown/pluginutils': 1.1.2
-      vite: 8.4.2(@types/node@26.6.12)(terser@5.51.4)
+      vite: 8.4.3(@types/node@26.6.12)(terser@5.51.4)
     optionalDependencies:
-      oxc-transform-react: 0.162.0
+      oxc-transform-react: 0.163.0
 
-  '@vitejs/plugin-rsc@0.5.41(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.113.0(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))))(react@19.3.1)(vite@8.4.2(@types/node@26.6.12)(terser@5.51.4))':
+  '@vitejs/plugin-rsc@0.5.41(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.113.0(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))))(react@19.3.1)(vite@8.4.3(@types/node@26.6.12)(terser@5.51.4))':
     dependencies:
       '@rolldown/pluginutils': 1.1.2
       es-module-lexer: 3.0.5
@@ -2698,19 +2698,19 @@ snapshots:
       srvx: 1.0.10
       strip-literal: 4.0.0
       turbo-stream: 3.2.1
-      vite: 8.4.2(@types/node@26.6.12)(terser@5.51.4)
-      vitefu: 1.1.4(vite@8.4.2(@types/node@26.6.12)(terser@5.51.4))
+      vite: 8.4.3(@types/node@26.6.12)(terser@5.51.4)
+      vitefu: 1.1.4(vite@8.4.3(@types/node@26.6.12)(terser@5.51.4))
     optionalDependencies:
       react-server-dom-webpack: 19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.113.0(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12)))
 
-  '@vitest/mocker@5.1.2(vite@8.4.2(@types/node@26.6.12)(terser@5.51.4))':
+  '@vitest/mocker@5.1.2(vite@8.4.3(@types/node@26.6.12)(terser@5.51.4))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.1.2
       estree-walker: 3.0.3
       magic-string: 1.4.5
     optionalDependencies:
-      vite: 8.4.2(@types/node@26.6.12)(terser@5.51.4)
+      vite: 8.4.3(@types/node@26.6.12)(terser@5.51.4)
 
   '@vitest/spy@5.1.2': {}
 
@@ -3030,11 +3030,11 @@ snapshots:
       base64-js: 0.0.8
       unicode-trie: 2.0.0
 
-  lucide-react@1.92.0(@types/react@19.3.3)(react@19.3.1):
+  lucide-react@1.92.0(@types/react@19.3.4)(react@19.3.1):
     dependencies:
       react: 19.3.1
     optionalDependencies:
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
 
   magic-string@0.30.21:
     dependencies:
@@ -3121,27 +3121,27 @@ snapshots:
 
   obug@3.0.0: {}
 
-  oxc-transform-react@0.162.0:
+  oxc-transform-react@0.163.0:
     optionalDependencies:
-      '@oxc-transform-react/binding-android-arm-eabi': 0.162.0
-      '@oxc-transform-react/binding-android-arm64': 0.162.0
-      '@oxc-transform-react/binding-darwin-arm64': 0.162.0
-      '@oxc-transform-react/binding-darwin-x64': 0.162.0
-      '@oxc-transform-react/binding-freebsd-x64': 0.162.0
-      '@oxc-transform-react/binding-linux-arm-gnueabihf': 0.162.0
-      '@oxc-transform-react/binding-linux-arm-musleabihf': 0.162.0
-      '@oxc-transform-react/binding-linux-arm64-gnu': 0.162.0
-      '@oxc-transform-react/binding-linux-arm64-musl': 0.162.0
-      '@oxc-transform-react/binding-linux-ppc64-gnu': 0.162.0
-      '@oxc-transform-react/binding-linux-riscv64-gnu': 0.162.0
-      '@oxc-transform-react/binding-linux-riscv64-musl': 0.162.0
-      '@oxc-transform-react/binding-linux-s390x-gnu': 0.162.0
-      '@oxc-transform-react/binding-linux-x64-gnu': 0.162.0
-      '@oxc-transform-react/binding-linux-x64-musl': 0.162.0
-      '@oxc-transform-react/binding-openharmony-arm64': 0.162.0
-      '@oxc-transform-react/binding-win32-arm64-msvc': 0.162.0
-      '@oxc-transform-react/binding-win32-ia32-msvc': 0.162.0
-      '@oxc-transform-react/binding-win32-x64-msvc': 0.162.0
+      '@oxc-transform-react/binding-android-arm-eabi': 0.163.0
+      '@oxc-transform-react/binding-android-arm64': 0.163.0
+      '@oxc-transform-react/binding-darwin-arm64': 0.163.0
+      '@oxc-transform-react/binding-darwin-x64': 0.163.0
+      '@oxc-transform-react/binding-freebsd-x64': 0.163.0
+      '@oxc-transform-react/binding-linux-arm-gnueabihf': 0.163.0
+      '@oxc-transform-react/binding-linux-arm-musleabihf': 0.163.0
+      '@oxc-transform-react/binding-linux-arm64-gnu': 0.163.0
+      '@oxc-transform-react/binding-linux-arm64-musl': 0.163.0
+      '@oxc-transform-react/binding-linux-ppc64-gnu': 0.163.0
+      '@oxc-transform-react/binding-linux-riscv64-gnu': 0.163.0
+      '@oxc-transform-react/binding-linux-riscv64-musl': 0.163.0
+      '@oxc-transform-react/binding-linux-s390x-gnu': 0.163.0
+      '@oxc-transform-react/binding-linux-x64-gnu': 0.163.0
+      '@oxc-transform-react/binding-linux-x64-musl': 0.163.0
+      '@oxc-transform-react/binding-openharmony-arm64': 0.163.0
+      '@oxc-transform-react/binding-win32-arm64-msvc': 0.163.0
+      '@oxc-transform-react/binding-win32-ia32-msvc': 0.163.0
+      '@oxc-transform-react/binding-win32-x64-msvc': 0.163.0
 
   pako@0.2.9: {}
 
@@ -3322,12 +3322,12 @@ snapshots:
       '@types/node': 26.6.12
     optional: true
 
-  sonner@2.0.8(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  sonner@2.0.8(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
     optionalDependencies:
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
 
   source-map-js@1.3.0: {}
 
@@ -3432,21 +3432,21 @@ snapshots:
       escalade: 3.2.0
       picocolors: 1.1.1
 
-  vinext@1.4.9(@types/node@26.6.12)(@vitejs/plugin-react@6.3.1(oxc-transform-react@0.162.0)(vite@8.4.2(@types/node@26.6.12)(terser@5.51.4)))(@vitejs/plugin-rsc@0.5.41(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.113.0(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))))(react@19.3.1)(vite@8.4.2(@types/node@26.6.12)(terser@5.51.4)))(next@16.5.1(@playwright/test@1.66.0)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.113.0(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))))(react@19.3.1)(vite@8.4.2(@types/node@26.6.12)(terser@5.51.4)):
+  vinext@1.4.9(@types/node@26.6.12)(@vitejs/plugin-react@6.3.1(oxc-transform-react@0.163.0)(vite@8.4.3(@types/node@26.6.12)(terser@5.51.4)))(@vitejs/plugin-rsc@0.5.41(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.113.0(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))))(react@19.3.1)(vite@8.4.3(@types/node@26.6.12)(terser@5.51.4)))(next@16.5.1(@playwright/test@1.66.0)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.113.0(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))))(react@19.3.1)(vite@8.4.3(@types/node@26.6.12)(terser@5.51.4)):
     dependencies:
       '@unpic/react': 1.0.2(next@16.5.1(@playwright/test@1.66.0)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@vercel/og': 1.0.3(@types/node@26.6.12)
       '@vinext/types': 1.0.2
-      '@vitejs/plugin-react': 6.3.1(oxc-transform-react@0.162.0)(vite@8.4.2(@types/node@26.6.12)(terser@5.51.4))
+      '@vitejs/plugin-react': 6.3.1(oxc-transform-react@0.163.0)(vite@8.4.3(@types/node@26.6.12)(terser@5.51.4))
       ipaddr.js: 2.5.0
       magic-string: 0.30.21
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      vite: 8.4.2(@types/node@26.6.12)(terser@5.51.4)
+      vite: 8.4.3(@types/node@26.6.12)(terser@5.51.4)
       vite-plugin-commonjs: 0.10.4
       web-vitals: 4.2.4
     optionalDependencies:
-      '@vitejs/plugin-rsc': 0.5.41(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.113.0(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))))(react@19.3.1)(vite@8.4.2(@types/node@26.6.12)(terser@5.51.4))
+      '@vitejs/plugin-rsc': 0.5.41(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.113.0(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))))(react@19.3.1)(vite@8.4.3(@types/node@26.6.12)(terser@5.51.4))
       react-server-dom-webpack: 19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.113.0(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12)))
     transitivePeerDependencies:
       - '@types/node'
@@ -3465,7 +3465,7 @@ snapshots:
       fast-glob: 3.3.3
       magic-string: 0.30.21
 
-  vite@8.4.2(@types/node@26.6.12)(terser@5.51.4):
+  vite@8.4.3(@types/node@26.6.12)(terser@5.51.4):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -3478,14 +3478,14 @@ snapshots:
       napi-windows-process-start-time: 0.1.0
       terser: 5.51.4
 
-  vitefu@1.1.4(vite@8.4.2(@types/node@26.6.12)(terser@5.51.4)):
+  vitefu@1.1.4(vite@8.4.3(@types/node@26.6.12)(terser@5.51.4)):
     optionalDependencies:
-      vite: 8.4.2(@types/node@26.6.12)(terser@5.51.4)
+      vite: 8.4.3(@types/node@26.6.12)(terser@5.51.4)
 
-  vitest@5.1.2(@types/node@26.6.12)(vite@8.4.2(@types/node@26.6.12)(terser@5.51.4)):
+  vitest@5.1.2(@types/node@26.6.12)(vite@8.4.3(@types/node@26.6.12)(terser@5.51.4)):
     dependencies:
       '@types/chai': 5.2.3
-      '@vitest/mocker': 5.1.2(vite@8.4.2(@types/node@26.6.12)(terser@5.51.4))
+      '@vitest/mocker': 5.1.2(vite@8.4.3(@types/node@26.6.12)(terser@5.51.4))
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -3496,7 +3496,7 @@ snapshots:
       tinybench: 6.2.5
       tinyexec: 1.5.1
       tinyglobby: 0.2.17
-      vite: 8.4.2(@types/node@26.6.12)(terser@5.51.4)
+      vite: 8.4.3(@types/node@26.6.12)(terser@5.51.4)
       why-is-node-running: 3.2.1
     optionalDependencies:
       '@types/node': 26.6.12
